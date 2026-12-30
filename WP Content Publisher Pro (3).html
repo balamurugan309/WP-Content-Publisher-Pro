@@ -267,7 +267,7 @@ body:has(#review:not(.hide)) .upload-action-slot{display:block}
       <div><label for="fUser">Username</label><input id="fUser" autocomplete="off"></div>
       <div><label for="fPass">Application password</label><input id="fPass" type="password" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx"></div>
     </div>
-    <p class="hint">Create the application password in WordPress under Users, Profile, Application Passwords. Credentials are stored in this browser in local storage, not encrypted. Use only on a trusted computer. Accounts from the localhost version must be added again.</p>
+    <p class="hint">Create the application password in WordPress under Users, Profile, Application Passwords. Site profiles are saved in this browser, but Application Passwords are kept only in page memory and are not written to local storage. Re-enter the password after reloading this page. Use only on a trusted computer. Accounts from the localhost version must be added again.</p>
     <div class="row"><button class="p" id="saveSite">Save site</button><button id="cancelSite">Cancel</button></div>
   </form>
 </section>
@@ -467,8 +467,21 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 /* ---------- Sites ---------- */
 let sites = [];
 try { sites = JSON.parse(localStorage.getItem("wpSites") || "[]"); } catch (e) { sites = []; }
+if (!Array.isArray(sites)) sites = [];
+let removedStoredPasswords = false;
+sites = sites.filter(s => s && typeof s === "object").map(s => {
+  const { pass, ...profile } = s;
+  if (typeof pass === "string" && pass.length) removedStoredPasswords = true;
+  return { ...profile, pass: "" };
+});
 let editing = null;
-const persist = () => { try { localStorage.setItem("wpSites", JSON.stringify(sites)); } catch (e) {} };
+// Site profiles are persisted, but Application Passwords stay in memory only.
+const persist = () => {
+  try {
+    localStorage.setItem("wpSites", JSON.stringify(sites.map(({ pass, ...profile }) => profile)));
+  } catch (e) {}
+};
+if (removedStoredPasswords) persist();
 const normUrl = r => { let u = (r || "").trim().replace(/\/+$/, ""); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u; return u; };
 const cur = () => sites[$("site").value];
 
@@ -1744,6 +1757,7 @@ $("go").onclick=()=>runUpload(false);
 $("resume").onclick=()=>runUpload(true);
 
 renderSites(0);
+if (removedStoredPasswords) $("siteMsg").textContent = "Security update: previously saved Application Passwords were removed from browser storage. Edit each site and re-enter its password before connecting.";
 syncProcessingSwitches();
 refresh();
 </script>
