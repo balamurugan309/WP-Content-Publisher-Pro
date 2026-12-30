@@ -42,7 +42,9 @@ No build step or server-side installation is required for the standalone HTML ve
 ## Security and privacy notes
 
 - The application uses the WordPress REST API from the browser.
-- The current interface stores saved site profiles in browser local storage. The HTML interface warns that these credentials are not encrypted. Use this tool only on a trusted, private device and do not save credentials on a shared computer.
+- Site profile details (such as the site name, URL, and username) are stored in browser local storage. WordPress Application Passwords are kept in page memory only and are not written to local storage. You must re-enter each password after reloading the page.
+- On first launch after this security update, any Application Passwords saved by older versions are removed from browser storage. Re-enter them in the site settings before connecting.
+- Use this tool only on a trusted, private device. Do not share your Application Password, browser storage, or screenshots containing credentials.
 - Use a dedicated WordPress account with only the permissions needed for media uploads and draft creation.
 - Use HTTPS for your WordPress site.
 - Do not share your Application Password, browser storage, or screenshots containing credentials.
