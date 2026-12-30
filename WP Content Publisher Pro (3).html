@@ -1,0 +1,1751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WP Content Publisher Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2321;--mute:#5f6b66;--line:#d9ded9;--acc:#1f6f5c;--acc2:#e7f2ee;--warn:#9a5b00;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#141815;--card:#1c211e;--ink:#e8ede9;--mute:#98a39d;--line:#2f3732;--acc:#5cc4a8;--acc2:#1f2f2a;--warn:#e0a84a;--err:#f2938c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:240px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){button.p{color:#0c1511}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row>select{flex:1;min-width:180px;width:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.m{display:grid;grid-template-columns:1fr 1fr 70px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.m:first-child{border-top:0}
+.m .h{font-weight:600;word-break:break-word}
+.review-pin-meta{grid-column:1/-1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:12.5px;overflow-wrap:anywhere}
+.review-pin-meta .pin-review-set{font-weight:600;color:var(--acc);margin-bottom:4px}
+.review-pin-meta .pin-review-description{white-space:pre-wrap;margin:4px 0 0}
+.tag{font-size:12px;font-weight:700;text-align:right}
+.ok{color:var(--acc)}.no{color:var(--warn)}.bad{color:var(--err)}
+.log{font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.log div{padding:1px 0}
+.box{border-radius:6px;padding:10px 12px;margin-top:12px;background:var(--acc2)}
+.box.e{background:transparent;border:1px solid var(--err);color:var(--err)}
+.hide{display:none}
+a{color:var(--acc)}
+.pv{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--bg);max-height:640px;overflow:auto}
+.pv h1{font-size:22px;margin:0 0 12px}.pv h2{font-size:19px;margin:20px 0 8px}.pv h3{font-size:16px;margin:16px 0 6px}
+.pv p{margin:0 0 12px}.pv img{max-width:100%;height:auto;border-radius:4px;display:block}.pv figure{margin:8px 0 14px}
+.dropzone{position:relative;border:2px dashed var(--line);border-radius:8px;padding:18px;text-align:center;cursor:pointer;background:var(--bg)}
+.dropzone.over{border-color:var(--acc);background:var(--acc2)}
+.dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dropzone:focus-within{outline:2px solid var(--acc)}
+.dropzone img{max-width:180px;max-height:130px;object-fit:contain;display:block;margin:8px auto}
+.dropzone .hint{overflow-wrap:anywhere}
+.pin-card{min-width:0;border-top:1px solid var(--line);padding:12px 0;margin-top:8px}
+.pin-card h3{font-size:14px;margin:0 0 6px}
+.pin-card .pin-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:164px;margin:6px 0 0;padding:10px;border:2px dashed var(--line);border-radius:8px;background:var(--bg);text-align:center}
+.pin-card .pin-preview img{width:auto;max-width:100%;height:116px;object-fit:contain;border-radius:4px}
+.pin-card .pin-preview .hint{overflow-wrap:anywhere;margin:0;max-width:100%}
+.logo-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+.logo-preview{min-width:0;text-align:center}
+.logo-preview canvas{display:block;max-width:100%;max-height:270px;object-fit:contain;width:auto;height:auto;margin:0 auto;border-radius:6px;background:#414945}
+.logo-preview .hint{overflow-wrap:anywhere}
+.pv .article-logo-wrap{position:relative;display:block;width:fit-content;max-width:100%}
+.pv .article-logo-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pv .article-logo-overlay[hidden]{display:none}
+.processing-switch{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.processing-switch input{width:auto;margin:0;accent-color:var(--acc)}
+@media(max-width:560px){.logo-layout{grid-template-columns:1fr}}
+.image-uploads .upload-group + .upload-group{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.image-uploads h3{font-size:15px;margin:0 0 8px}
+.image-uploads h4{font-size:13px;margin:0}
+.image-uploads .upload-hint{margin:0 0 8px}
+.image-card-grid{gap:10px;margin-top:12px}
+.upload-card{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.image-position{margin:2px 0 8px;font-weight:600;font-size:12.5px}
+.image-thumbnail{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;min-height:150px;overflow-wrap:anywhere}
+.image-thumbnail img{height:116px;max-width:100%;object-fit:contain;border-radius:4px}
+.image-thumbnail .hint{max-width:100%;margin:0}
+.image-actions{display:flex;gap:8px;align-items:center;justify-content:flex-start;margin-top:8px;flex-wrap:wrap}
+.image-actions button{font-size:12px;font-weight:500;padding:6px 10px}
+.swap-images{width:auto;flex:0 0 auto;white-space:nowrap}
+.listicle-gallery:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px;max-height:350px;overflow:auto;padding:2px}
+.listicle-card{min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px}
+.listicle-card .image-thumbnail{min-height:104px;padding:6px}
+.listicle-card .image-thumbnail img{height:82px}
+.listicle-card .image-actions{justify-content:space-between;gap:4px}
+.listicle-card .image-actions button{padding:5px 8px}
+.listicle-card .hint{font-size:11px}
+
+/* Wide dashboard layout — controls and publishing logic are unchanged. */
+main.dashboard{width:85%;max-width:none;margin:12px auto 0;padding:0 0 28px;display:grid;gap:12px}
+.dashboard>.sub{margin:-8px 0 2px;font-size:13px}
+.dashboard section,.dashboard .panel{margin:0;min-width:0;padding:12px;border-radius:9px}
+.dashboard .panel{background:var(--panel-bg,var(--card));border:1px solid var(--panel-border,var(--line))}
+.dashboard h2{margin:0 0 8px;font-size:15px}
+.dashboard h3{margin:0 0 8px}
+.dashboard label{margin:7px 0 3px;font-size:12.5px;overflow-wrap:anywhere}
+.dashboard input:not([type="checkbox"]):not([type="file"]),.dashboard select,.dashboard textarea{min-width:0;max-width:100%;padding:7px 9px;font-size:13px;background:var(--card)}
+.dashboard textarea{resize:vertical}
+.dashboard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;align-items:start}
+.dashboard .grid>*,.dashboard-top>*,.upload-layout>*,.content-grid>*,.editor-grid>*,.settings-stack>*,.review-layout>*{min-width:0}
+.dashboard .hint{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.dashboard .row{gap:6px;margin-top:8px}
+.dashboard .row>select{min-width:0}
+.dashboard .row button{padding:7px 10px}
+.dashboard .dropzone{padding:12px 8px;background:var(--card);border-color:var(--panel-border,var(--line))}
+.dashboard .dropzone.over{background:var(--acc2);border-color:var(--acc)}
+.dashboard .dropzone img{max-width:100%;max-height:116px}
+.dashboard .image-actions{gap:6px;margin-top:6px}
+.dashboard .image-actions button{padding:5px 8px}
+.dashboard .image-thumbnail{min-height:126px;background:var(--card)}
+.dashboard .image-thumbnail img{height:104px}
+.dashboard .image-thumbnail .hint{max-width:100%;overflow-wrap:anywhere}
+.dashboard .upload-card{padding:9px;background:var(--card)}
+.dashboard .upload-card .image-thumbnail{background:var(--bg)}
+.dashboard .image-card-grid{gap:9px;margin-top:8px}
+.dashboard .optional-pair-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.dashboard .optional-pair-toolbar .hint{flex:1;min-width:0;margin:0}
+.dashboard .swap-images{margin:0;padding:5px 9px;font-size:12px}
+.dashboard-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.upload-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,1.05fr);gap:12px;align-items:start}
+.upload-layout .upload-group+.upload-group{margin:0;padding:12px;border:1px solid var(--panel-border,var(--line))}
+.featured-panel{grid-column:span 1;--panel-bg:#e8f5f3;--panel-border:#b8d9d2}
+.pair-panel{grid-column:span 2;--panel-bg:#f0ecfb;--panel-border:#d3c9eb}
+.listicle-panel{grid-column:span 1;--panel-bg:#fff8df;--panel-border:#eadca8}
+.hidden-pins-panel{grid-column:span 2;--panel-bg:#fceceb;--panel-border:#e8c4c4}
+.pinterest-metadata-panel{grid-column:span 2;--panel-bg:#fbeef5;--panel-border:#e2c5d6}
+.pinterest-metadata-panel>label:first-child{margin:0 0 8px;font-size:15px;font-weight:700}
+.pinterest-metadata-panel #pinMetadataBulk{min-height:220px!important}
+.dashboard #hiddenPins:not(:empty){max-height:545px;overflow:auto;padding:3px;gap:10px}
+.dashboard .pin-card{border:1px solid var(--panel-border,var(--line));border-radius:7px;padding:9px;margin:0;background:var(--card)}
+.dashboard .pin-card .pin-preview{min-height:128px;padding:6px;border:1px solid var(--line)}
+.dashboard .pin-card .pin-preview img{height:92px}
+.dashboard .listicle-gallery:not(:empty){grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));max-height:390px;gap:7px}
+.dashboard .listicle-card{background:var(--card);padding:6px}
+.dashboard .listicle-card .image-thumbnail{min-height:94px}
+.dashboard .listicle-card .image-thumbnail img{height:76px}
+.dashboard .listicle-card .image-actions{gap:4px}
+.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.intro-panel{--panel-bg:#ebf6e9;--panel-border:#c4ddbd}
+.conclusion-panel{--panel-bg:#f2edf9;--panel-border:#d8c8e9}
+.extra-panel{--panel-bg:#fff2e5;--panel-border:#ebd0b8}
+.content-grid .intro-panel textarea{min-height:116px!important}
+.content-grid .conclusion-panel textarea,.content-grid .extra-panel textarea{min-height:257px!important}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.article-panel{--panel-bg:#eaf3fc;--panel-border:#c2d9ed;display:flex;flex-direction:column;min-width:0}
+.article-panel #article{min-height:335px;flex:1}
+.settings-stack{display:grid;gap:12px;align-content:start}
+.logo-panel{--panel-bg:#f0f1f2;--panel-border:#d5d9dc}
+.dashboard .logo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,24%);gap:10px;align-items:start}
+.logo-fields{display:grid;grid-template-columns:minmax(105px,.9fr) minmax(0,2fr);gap:9px;align-items:start;min-width:0}
+.dashboard .logo-control-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+.logo-text-field{min-width:0}
+.dashboard #logoText{min-height:101px!important}
+.dashboard .logo-preview canvas{max-height:220px}
+.dashboard .logo-preview label{margin-top:7px}
+.dashboard .processing-switch{margin:5px 0}
+.dashboard .compression-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px}
+.validation-panel .row{margin-top:0}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.review-layout .live-preview-panel:only-child{grid-column:1/-1}
+.review-layout:has(#review.hide) .live-preview-panel{grid-column:1/-1}
+#review:not(.hide){max-height:760px;overflow:auto}
+.dashboard .m{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px}
+.dashboard .pv{max-height:720px;padding:14px}
+.dashboard .pv img{max-width:100%}
+@media(prefers-color-scheme:dark){
+ .featured-panel{--panel-bg:#203b37;--panel-border:#365a52}
+ .pair-panel{--panel-bg:#30283f;--panel-border:#524467}
+ .listicle-panel{--panel-bg:#393320;--panel-border:#64582f}
+ .hidden-pins-panel{--panel-bg:#3d2828;--panel-border:#674247}
+ .pinterest-metadata-panel{--panel-bg:#3c2935;--panel-border:#67455a}
+ .intro-panel{--panel-bg:#263b29;--panel-border:#425f45}
+ .conclusion-panel{--panel-bg:#332a40;--panel-border:#57446e}
+ .extra-panel{--panel-bg:#3d3025;--panel-border:#664d34}
+ .article-panel{--panel-bg:#25384b;--panel-border:#405d77}
+ .logo-panel{--panel-bg:#292e30;--panel-border:#444b4d}
+}
+@media(min-width:1650px){
+ .dashboard .logo-control-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .logo-fields{grid-template-columns:1fr}
+ .dashboard #logoText{min-height:82px!important}
+ .dashboard #hiddenPins:not(:empty){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1150px){
+ .upload-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .featured-panel,.pair-panel,.listicle-panel,.hidden-pins-panel{grid-column:span 1}
+ .pinterest-metadata-panel{grid-column:1/-1}
+ .editor-grid{grid-template-columns:1fr}
+ .settings-stack{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .dashboard .logo-layout{grid-template-columns:minmax(0,1fr) minmax(90px,22%)}
+ .logo-fields{grid-template-columns:1fr}
+ .dashboard #logoText{min-height:82px!important}
+ .review-layout{grid-template-columns:1fr}
+}
+@media(max-width:1050px){
+ .content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content-grid .extra-panel{grid-column:1/-1}
+ .content-grid .extra-panel textarea{min-height:150px!important}
+}
+@media(max-width:850px){
+ .settings-stack{grid-template-columns:1fr}
+ .dashboard .logo-layout{grid-template-columns:minmax(0,1fr) minmax(110px,22%)}
+ .logo-fields{grid-template-columns:minmax(110px,.8fr) minmax(0,2fr)}
+ .dashboard .image-card-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ main.dashboard{width:96%;gap:9px;margin-top:8px}
+ .dashboard .panel,.dashboard .upload-layout .upload-group+.upload-group{padding:10px}
+ .dashboard-top,.upload-layout,.content-grid,.editor-grid,.settings-stack,.review-layout{grid-template-columns:1fr;gap:9px}
+ .upload-layout>* , .content-grid .extra-panel{grid-column:auto}
+ .dashboard .logo-layout{grid-template-columns:1fr}
+ .logo-fields{grid-template-columns:1fr}
+ .dashboard .logo-preview canvas{max-height:210px}
+ .dashboard .grid{grid-template-columns:1fr}
+ .dashboard .compression-fields,.dashboard .logo-control-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard .image-card-grid,.dashboard #hiddenPins{grid-template-columns:1fr}
+ .dashboard .conclusion-panel textarea,.dashboard .extra-panel textarea{min-height:150px!important}
+ .dashboard .m{grid-template-columns:minmax(0,1fr) auto}
+ .dashboard .m .h{grid-column:1/-1}
+ .dashboard #article{min-height:240px}
+}
+/* Separate bottom upload actions: reserved space, never over the content. */
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.dashboard-scroll{min-width:0;min-height:0;overflow-y:auto;scrollbar-gutter:stable}
+.upload-action-slot{display:none;position:sticky;bottom:0;min-width:0;overflow-y:hidden;scrollbar-gutter:stable;background:var(--bg)}
+body:has(#review:not(.hide)) .upload-action-slot{display:block}
+.upload-action-bar{width:85%;margin:0 auto;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-radius:8px 8px 0 0}
+.upload-action-bar button{min-width:0;padding:10px 16px;font-weight:700;line-height:1.4}
+.upload-action-bar #go{background:#176b45;border-color:#176b45;color:#fff}
+.upload-action-bar #resume{background:#e8f0fc;border-color:#b9cdea;color:#214e88}
+.upload-action-bar #go:not(:disabled):hover{background:#125637}
+.upload-action-bar #resume:not(:disabled):hover{background:#d8e6fa}
+@media(prefers-color-scheme:dark){
+ .upload-action-bar #resume{background:#243c59;border-color:#496d96;color:#e0edff}
+ .upload-action-bar #resume:not(:disabled):hover{background:#304f73}
+}
+@media(max-width:650px){
+ .upload-action-bar{width:96%;justify-content:stretch;gap:8px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+ .upload-action-bar button{flex:1;padding:8px 7px;font-size:12px;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="dashboard-scroll">
+<main class="dashboard">
+<h1>WP Content Publisher Pro</h1>
+<p class="sub">Paste an article, add images named after your H2 headings, and save a draft to the site you choose. Posts are never published from here. Standalone browser version. Open this file directly in Chrome or Edge; no Python or START.bat required. WordPress must allow authenticated cross-origin REST requests.</p>
+
+<div class="dashboard-top">
+<section class="panel destination-panel">
+  <h2>1. Destination</h2>
+  <div class="row" style="margin-top:0">
+    <select id="site" aria-label="WordPress site"></select>
+    <button id="addSite">Add site</button>
+    <button id="editSite">Edit</button>
+    <button id="delSite">Remove</button>
+    <button id="testSite">Test login</button>
+  </div>
+  <div id="siteMsg" class="hint"></div>
+  <form id="siteForm" class="hide" onsubmit="return false">
+    <div class="grid">
+      <div><label for="fName">Site name</label><input id="fName" placeholder="Nail blog"></div>
+      <div><label for="fUrl">Site URL</label><input id="fUrl" placeholder="https://example.com"></div>
+      <div><label for="fUser">Username</label><input id="fUser" autocomplete="off"></div>
+      <div><label for="fPass">Application password</label><input id="fPass" type="password" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx"></div>
+    </div>
+    <p class="hint">Create the application password in WordPress under Users, Profile, Application Passwords. Credentials are stored in this browser in local storage, not encrypted. Use only on a trusted computer. Accounts from the localhost version must be added again.</p>
+    <div class="row"><button class="p" id="saveSite">Save site</button><button id="cancelSite">Cancel</button></div>
+  </form>
+</section>
+
+<section class="panel post-details-panel">
+  <h2>Post details</h2>
+  <div class="grid">
+    <div><label for="title">Post title</label><input id="title" placeholder="Paste article title"></div>
+    <div><label for="slug">Post slug (optional)</label><input id="slug" placeholder="example-post-slug"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="image-uploads upload-layout" role="group" aria-label="Image uploads">
+  <div class="upload-group panel featured-panel">
+    <h3>1. Featured Image</h3>
+    <div class="dropzone" id="featuredImgZone"><strong>Drag &amp; drop featured image</strong><div class="hint">or click to browse</div><div id="featuredImgPreview"></div><input id="featuredImg" type="file" accept="image/*" aria-label="Choose featured image"></div>
+    <div class="image-actions"><button type="button" id="replacefeaturedImg">Replace</button><button type="button" id="clearFeaturedImg">Remove image</button></div>
+    <p class="hint">Featured image only; not inserted into article content.</p>
+  </div>
+  <div class="upload-group panel pair-panel">
+    <h3>2. Introduction &amp; Extra Section Images</h3>
+    <p class="hint upload-hint">Optional · Upload up to 2 images together</p>
+    <div class="dropzone" id="optionalPairZone"><strong>Drag &amp; drop both images here</strong><div class="hint">or click to browse</div><input id="optionalPairInput" type="file" accept="image/*" multiple aria-label="Choose up to two introduction and extra section images"></div>
+    <div class="optional-pair-toolbar">
+      <p class="hint" id="optionalPairStatus" aria-live="polite">First image → introduction; second image → extra section.</p>
+      <button type="button" class="swap-images" id="swapOptionalImages" disabled>⇄ Swap Images</button>
+    </div>
+    <div class="grid image-card-grid">
+      <div class="upload-card">
+        <h4>Image 1</h4>
+        <p class="image-position">Between introduction parts</p>
+        <div class="image-thumbnail" id="introImgPreview"><span class="hint">No image selected</span></div>
+        <input id="introImg" type="file" accept="image/*" hidden aria-label="Replace introduction image">
+        <div class="image-actions"><button type="button" id="replaceintroImg">Replace</button><button type="button" id="clearIntroImg">Remove</button></div>
+        <label for="introImgTitle">Pin title (optional)</label>
+        <input id="introImgTitle" type="text" placeholder="Pinterest Pin title">
+        <label for="introImgDescription">Pin description (optional)</label>
+        <textarea id="introImgDescription" style="min-height:76px" placeholder="Pinterest Pin description"></textarea>
+      </div>
+      <div class="upload-card">
+        <h4>Image 2</h4>
+        <p class="image-position">Before Extra section</p>
+        <div class="image-thumbnail" id="extraImgPreview"><span class="hint">No image selected</span></div>
+        <input id="extraImg" type="file" accept="image/*" hidden aria-label="Replace extra section image">
+        <div class="image-actions"><button type="button" id="replaceextraImg">Replace</button><button type="button" id="clearExtraImg">Remove</button></div>
+        <label for="extraImgTitle">Pin title (optional)</label>
+        <input id="extraImgTitle" type="text" placeholder="Pinterest Pin title">
+        <label for="extraImgDescription">Pin description (optional)</label>
+        <textarea id="extraImgDescription" style="min-height:76px" placeholder="Pinterest Pin description"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="upload-group panel listicle-panel">
+    <h3>3. Listicle Images</h3>
+    <div class="dropzone" id="listicleZone"><strong>Drag &amp; drop all listicle images</strong><div class="hint">or click to browse · multiple images supported</div><input id="imgs" type="file" accept="image/*" multiple aria-label="Choose all listicle images"></div>
+    <p class="hint" id="imgCount">No images selected. Name each file after its heading, for example pink-french-tips.jpg.</p>
+    <div id="listicleGallery" class="listicle-gallery"></div>
+    <input id="listicleReplacement" type="file" accept="image/*" hidden aria-label="Replace selected listicle image">
+  </div>
+  <div class="upload-group panel hidden-pins-panel">
+  <h3>4. Optional Hidden Pinterest Pins</h3>
+  <p class="hint">Add multiple Pin images together. Each image gets its own title and description fields. Pins remain hidden at the beginning of the post, before the introduction.</p>
+  <div class="dropzone" id="bulkPinZone"><strong>Drag &amp; drop Pinterest images</strong><div class="hint">or click to browse and select multiple images</div><input id="bulkPins" type="file" accept="image/*" multiple aria-label="Choose multiple hidden Pinterest Pin images"></div>
+  <p class="hint" id="bulkPinStatus" aria-live="polite">0 Pins added.</p>
+  <div id="hiddenPins" class="grid"></div>
+  </div>
+  <div class="upload-group panel pinterest-metadata-panel">
+  <label for="pinMetadataBulk">Pinterest Titles and Descriptions</label>
+  <textarea id="pinMetadataBulk" style="min-height:180px" placeholder="Set 1&#10;&#10;Pinterest title&#10;&#10;Pinterest description&#10;&#10;Set 2&#10;&#10;Pinterest title&#10;&#10;Pinterest description"></textarea>
+  <p class="hint">Paste numbered sets, then click Validate and match. The first sets fill the uploaded introduction and Extra section images, then the hidden pins in numbered order. Empty optional image positions are skipped. The same complete sets also repeat independently on matched article images from Set 1. You can edit individual optional/hidden fields after validation.</p>
+  <div id="pinMetadataStatus" class="hint" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="content-grid">
+<section class="panel intro-panel">
+  <h2>Introduction</h2>
+  <label for="intro">Introduction – Part 1</label>
+  <textarea id="intro" style="min-height:120px" placeholder="Opening paragraphs. Placed above the introduction image."></textarea>
+  <label for="intro2">Introduction – Part 2 (optional)</label>
+  <textarea id="intro2" style="min-height:120px" placeholder="Remaining introduction paragraphs. Placed below the image and before the article."></textarea>
+</section>
+<section class="panel conclusion-panel">
+  <h2>Conclusion</h2>
+  <label for="concl">Conclusion text</label>
+  <textarea id="concl" style="min-height:120px" placeholder="Closing paragraphs. Placed at the end of the post.">## Wrap Up&#10;&#10;</textarea>
+  <p class="hint">The heading is Wrap Up (H2) unless you change the ## line.</p>
+</section>
+<section class="panel extra-panel">
+  <h2>Extra section</h2>
+  <label for="extra">Extra content or sections</label>
+  <textarea id="extra" style="min-height:120px" placeholder="## Frequently Asked Questions&#10;Extra content. Placed after the article."></textarea>
+  <p class="hint">Headings are detected automatically: a short standalone line ending in ? becomes H3, other short title lines and numbered lines become H2. ## and ### also work. Text is kept as written.</p>
+</section>
+</div>
+
+<div class="editor-grid">
+<section class="panel article-panel">
+  <h2>2. Article and images</h2>
+  <label for="article">Article</label>
+  <textarea id="article" placeholder="# Optional title&#10;&#10;Intro paragraph.&#10;&#10;## Pink French Tips&#10;Paragraph text...&#10;- list item&#10;- list item"></textarea>
+  <p class="hint">Use Markdown (## for H2, - or 1. for lists) or paste HTML that contains &lt;h2&gt; tags.</p>
+  <p class="hint">Headings that start with a number, such as 1. Title, are recognised as H2 automatically. Image Prompt lines and Image Content labels are removed.</p>
+  <label style="font-weight:400"><input type="checkbox" id="split" style="width:auto" checked> Split long paragraphs into shorter chunks (about 2 to 3 lines). Wording is not changed. Applies to every section.</label>
+</section>
+<div class="settings-stack">
+<section class="panel logo-panel">
+  <h2>Listicle image text logo</h2>
+  <label class="processing-switch"><input id="logoEnabled" type="checkbox" checked> <span id="logoToggleLabel">Logo ON</span></label>
+  <div class="logo-layout">
+    <div class="logo-fields">
+      <div class="logo-text-field">
+      <label for="logoText">Logo text (one line per row)</label>
+      <textarea id="logoText" placeholder="CLASSY&#10;N TRENDY&#10;.COM" rows="3" style="min-height:88px;line-height:1.5;white-space:pre-wrap">CLASSY
+N TRENDY
+.COM</textarea>
+      </div>
+      <div class="grid logo-control-fields">
+    <div><label for="logoFont">Font family</label><select id="logoFont">
+      <option value="'League Spartan', Arial, sans-serif" selected>League Spartan</option>
+      <option value="Arial, Helvetica, sans-serif">Arial</option>
+      <option value="Impact, Haettenschweiler, sans-serif">Impact</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="Verdana, sans-serif">Verdana</option>
+      <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+      <option value="Tahoma, sans-serif">Tahoma</option>
+      <option value="'Courier New', monospace">Courier New</option>
+    </select></div>
+    <div><label for="logoSize">Text size (px)</label><input id="logoSize" type="number" min="4" max="600" step="1" value="54"></div>
+    <div><label for="logoAlign">Align</label><select id="logoAlign"><option value="left">Left</option><option value="center">Centre</option><option value="right" selected>Right</option></select></div>
+    <div><label for="logoAnchor">Anchor corner</label><select id="logoAnchor"><option value="tl">Top left</option><option value="tr">Top right</option><option value="bl">Bottom left</option><option value="br" selected>Bottom right</option></select></div>
+      </div>
+    </div>
+    <div class="logo-preview">
+      <label for="logoSample">Logo preview</label>
+      <canvas id="logoSample" width="320" height="360" aria-label="Preview of the listicle image logo"></canvas>
+      <p class="hint" id="logoSampleStatus" aria-live="polite">Logo sample</p>
+    </div>
+  </div>
+  <p class="hint">Applied only to matched article images. Turn OFF if the images already have your logo. The logo appears in both previews and is added before compression. Text size scales with image width.</p>
+</section>
+<section class="panel compression-panel">
+  <h2>Image compression</h2>
+  <label class="processing-switch"><input id="compressionEnabled" type="checkbox" checked> <span id="compressionToggleLabel">Compression ON</span></label>
+  <div class="grid compression-fields">
+    <div><label for="compressFormat">Format</label><select id="compressFormat"><option value="webp" selected>WebP</option><option value="jpeg">JPEG</option><option value="png">PNG (lossless)</option></select></div>
+    <div><label for="compressQuality">Quality <output id="compressQualityValue" for="compressQuality">85</output></label><input id="compressQuality" type="range" min="1" max="100" value="85"></div>
+    <div><label for="compressWidth">Max width (px)</label><input id="compressWidth" type="number" min="1" max="12000" step="1" value="1024"></div>
+    <div><label for="compressHeight">Max height (px)</label><input id="compressHeight" type="number" min="1" max="12000" step="1" value="1536"></div>
+    <div><label for="compressTarget">Optional target KB</label><input id="compressTarget" type="number" min="1" step="any" placeholder="No limit"></div>
+    <div style="align-self:end"><label style="font-weight:400"><input id="compressUpscale" type="checkbox" style="width:auto"> Allow upscaling</label></div>
+  </div>
+  <p class="hint">When ON, all upload images are compressed automatically. When OFF, image pixels are not recompressed, except images that still need a new logo: those are saved as full-size lossless PNG. Turn both switches OFF for manually prepared images. Target KB is best effort; PNG ignores quality. Processing animated images creates still images. Keep the same settings when resuming.</p>
+  <p class="hint"><strong>Metadata cleanup: always ON.</strong> Removes embedded EXIF, GPS, IPTC, XMP and comments from every upload (JPEG, PNG, WebP, GIF). Essential orientation and color data are preserved; SEO and Pinterest fields are separate.</p>
+</section>
+</div>
+</div>
+<div class="panel validation-panel">
+  <div class="row"><button class="p" id="parse">Validate and match</button></div>
+  <div id="parseMsg"></div>
+
+</div>
+
+<div class="review-layout">
+<section class="panel live-preview-panel">
+  <h2>Live preview</h2>
+  <p class="hint" style="margin:0 0 10px">Updates as you type, including the listicle logo when enabled. Compression is performed only on upload. Nothing is sent to WordPress until you confirm.</p>
+  <div id="preview" class="pv"></div>
+</section>
+
+<section id="review" class="panel hide">
+  <h2>3. Review matches</h2>
+  <p id="articlePinMetadataSummary" class="hint" aria-live="polite" hidden></p>
+  <div id="matches"></div>
+  <div id="unused" class="hint"></div>
+  <label style="font-weight:400"><input type="checkbox" id="feat" checked style="width:auto"> Use the first matched image as the featured image if no dedicated featured image is selected</label>
+</section>
+
+</div>
+<section id="out" class="panel hide">
+  <h2>4. Progress</h2>
+  <div id="log" class="log"></div>
+  <div id="result"></div>
+</section>
+</main>
+</div>
+<footer class="upload-action-slot" aria-label="Upload actions">
+  <div class="upload-action-bar"><button class="p" id="go">Upload images and save draft</button><button id="resume">Resume upload</button></div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- Sites ---------- */
+let sites = [];
+try { sites = JSON.parse(localStorage.getItem("wpSites") || "[]"); } catch (e) { sites = []; }
+let editing = null;
+const persist = () => { try { localStorage.setItem("wpSites", JSON.stringify(sites)); } catch (e) {} };
+const normUrl = r => { let u = (r || "").trim().replace(/\/+$/, ""); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u; return u; };
+const cur = () => sites[$("site").value];
+
+function renderSites(sel) {
+  const s = $("site");
+  s.innerHTML = sites.length ? sites.map((x, i) => `<option value="${i}">${esc(x.name)} (${esc(x.url)})</option>`).join("") : `<option value="">No sites yet</option>`;
+  if (sel != null) s.value = sel;
+  $("editSite").disabled = $("delSite").disabled = $("testSite").disabled = !sites.length;
+}
+function openForm(i) {
+  editing = i;
+  const x = i === "new" ? { name: "", url: "", user: "", pass: "" } : sites[i];
+  $("fName").value = x.name; $("fUrl").value = x.url; $("fUser").value = x.user; $("fPass").value = x.pass;
+  $("siteForm").classList.remove("hide");
+}
+$("addSite").onclick = () => openForm("new");
+$("editSite").onclick = () => cur() && openForm(+$("site").value);
+$("cancelSite").onclick = () => $("siteForm").classList.add("hide");
+$("delSite").onclick = () => {
+  const i = +$("site").value;
+  if (isNaN(i) || !confirm("Remove " + sites[i].name + "?")) return;
+  sites.splice(i, 1); persist(); renderSites(0);
+};
+$("saveSite").onclick = () => {
+  const x = { name: $("fName").value.trim(), url: normUrl($("fUrl").value), user: $("fUser").value.trim(), pass: $("fPass").value.trim() };
+  if (!x.name || !x.url || !x.user || !x.pass) { $("siteMsg").innerHTML = `<span class="bad">Fill in all four fields.</span>`; return; }
+  if (editing === "new") { sites.push(x); editing = sites.length - 1; } else sites[editing] = x;
+  persist(); renderSites(editing); $("siteForm").classList.add("hide"); $("siteMsg").textContent = "Saved.";
+};
+
+/* ---------- WordPress API ---------- */
+const authHeader = s => "Basic " + btoa(String.fromCharCode(...new TextEncoder().encode(s.user + ":" + s.pass)));
+async function wp(site, path, opts = {}) {
+  const base = new URL(site.url);
+  if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) throw new Error("Use the canonical HTTPS WordPress site URL.");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 330000);
+  try {
+    const res = await fetch(site.url.replace(/\/+$/, "") + "/wp-json/wp/v2" + path, {
+      ...opts, mode: "cors", credentials: "omit", redirect: "error", cache: "no-store", signal: controller.signal,
+      headers: { Authorization: authHeader(site), ...(opts.headers || {}) }
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const retry = res.headers.get("Retry-After");
+      throw new Error((data?.message || "WordPress request failed") + " (HTTP " + res.status + ")" + (retry ? ". Retry-After: " + retry : ""));
+    }
+    if (!data || typeof data !== "object") throw new Error("WordPress returned a non-JSON response.");
+    return data;
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("Request timed out after 330 seconds. Check WordPress before resuming.");
+    if (e instanceof TypeError) throw new Error("Browser request failed: possible CORS restriction, SSL/network interruption, redirect or hosting security rule. Check the canonical HTTPS URL and browser Network panel. Check WordPress before resuming.");
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+
+$("testSite").onclick = async () => {
+  const s = cur(); if (!s) return;
+  $("siteMsg").textContent = "Testing...";
+  try {
+    const me = await wp(s, "/users/me?context=edit");
+    $("siteMsg").innerHTML = `<span class="ok">Connected as ${esc(me.name)}.</span>`;
+  } catch (e) { $("siteMsg").innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+};
+
+/* ---------- Optional hidden Pinterest Pins ---------- */
+const pinKeys = [];
+const assignedPinMetadata = new Map();
+let articlePinSets = [], articlePinAssignments = [];
+let addingPinBatch = false, pinMetadataDirty = false, addingOptionalPair = false;
+function createPinSlot() {
+  const i = pinKeys.length, key = `hiddenPin${i}Img`;
+  pinKeys.push(key); optionalKeys.push(key);
+  imageNames[key] = `Hidden Pinterest Pin ${i+1}`;
+  clearIds[key] = `clear${key}`;
+  $("hiddenPins").insertAdjacentHTML("beforeend", `
+    <div class="pin-card hide" id="${key}Card">
+      <h3>Hidden Pin ${i+1}</h3>
+      <input class="pin-file" id="${key}" type="file" accept="image/*" hidden aria-label="Image for Hidden Pin ${i+1}">
+      <div class="pin-preview" id="${key}Preview"></div>
+      <div class="image-actions"><button type="button" id="replace${key}">Replace</button><button type="button" id="clear${key}">Remove image</button></div>
+      <label for="hiddenPin${i}Title">Pin title (optional)</label>
+      <input id="hiddenPin${i}Title" type="text" placeholder="Pinterest Pin title">
+      <label for="hiddenPin${i}Description">Pin description (optional)</label>
+      <textarea id="hiddenPin${i}Description" style="min-height:76px" placeholder="Pinterest Pin description"></textarea>
+    </div>`);
+  bindOptionalImage(key);
+  $(`hiddenPin${i}Title`).addEventListener("input", sched);
+  $(`hiddenPin${i}Description`).addEventListener("input", sched);
+  return key;
+}
+function updatePinCount(message = "") {
+  const count = pinKeys.filter(k => fileFor(k)).length;
+  $("bulkPinStatus").textContent = `${count} Pin image(s) added.` + (message ? " " + message : "");
+  markPinterestSelectionChanged();
+}
+function markPinterestSelectionChanged() {
+  if ($("pinMetadataBulk").value.trim()) {
+    pinMetadataDirty = true;
+    $("pinMetadataStatus").textContent = "Pinterest image selection changed. Click Validate and match to check the numbered sets.";
+  }
+}
+function addBulkPins(selected) {
+  if ($("bulkPins").disabled) return;
+  const all = Array.from(selected);
+  const images = all.filter(f => f.type.startsWith("image/"));
+  const free = pinKeys.filter(k => !fileFor(k));
+  addingPinBatch = true;
+  try {
+    for (const file of images) {
+      const key = free.shift() || createPinSlot();
+      const input = $(key);
+      const dt = new DataTransfer(); dt.items.add(file);
+      input.files = dt.files;
+      input.dispatchEvent(new Event("change"));
+    }
+  } finally { addingPinBatch = false; }
+  updatePinCount(all.length !== images.length ? `${all.length-images.length} non-image file(s) skipped.` : "");
+  refresh();
+}
+function parsePinterestSets(raw) {
+  const sets = new Map(), duplicates = new Set(), warnings = [];
+  let current = null, total = 0;
+  const finish = () => {
+    if (!current) return;
+    const {number, lines} = current;
+    const first = lines.findIndex(line => line.trim());
+    const title = first < 0 ? "" : lines[first].trim();
+    const description = first < 0 ? "" : lines.slice(first+1).join("\n").trim();
+    if (sets.has(number)) duplicates.add(number);
+    else sets.set(number, {title,description});
+    current = null;
+  };
+  let unlabelled = false;
+  for (const line of raw.replace(/\r\n?/g,"\n").split("\n")) {
+    const header = line.trim().replace(/^\*\*(.*?)\*\*$/,"$1");
+    const m = header.match(/^Set\s+(\d+)\s*:?$/i);
+    if (m) {
+      finish(); total++;
+      const number = Number(m[1]);
+      if (!Number.isSafeInteger(number) || number < 1) { warnings.push("Invalid set number: " + header); continue; }
+      current = {number,lines:[]};
+    } else if (current) current.lines.push(line);
+    else if (line.trim()) unlabelled = true;
+  }
+  finish();
+  if (unlabelled) warnings.push("Text outside a numbered Set header was not assigned. Check the pasted format.");
+  for (const number of duplicates) {
+    sets.delete(number);
+    warnings.push(`Duplicate Set ${number}: not assigned. Keep exactly one set with that number.`);
+  }
+  if (raw.trim() && !total) warnings.push("No numbered sets found. Use Set 1, Set 2, etc. on separate lines.");
+  return {sets,duplicates,warnings,total};
+}
+function validatePinterestMetadata() {
+  const raw = $("pinMetadataBulk").value;
+  pinMetadataDirty = false;
+  const {sets,duplicates,warnings,total} = parsePinterestSets(raw);
+  // The listicle uses an independent, numerically ordered pool of complete,
+  // unambiguous sets; optional/hidden assignments below remain unchanged.
+  articlePinSets = [...sets]
+    .filter(([,meta]) => meta.title && meta.description)
+    .sort(([a],[b]) => a-b)
+    .map(([number,meta]) => ({number,title:meta.title,description:meta.description}));
+  // Assign only uploaded optional/hidden images. Optional article images
+  // precede the numbered hidden pin slots; featured images are not targets.
+  const active = new Map();
+  let optionalCount = 0;
+  for (const key of ["introImg","extraImg"]) {
+    if (!fileFor(key)) continue;
+    active.set(++optionalCount,{
+      key, titleId:key+"Title", descriptionId:key+"Description",
+      label:key === "introImg" ? "Introduction image" : "Extra section image",
+      optional:true
+    });
+  }
+  pinKeys.forEach((key,i) => {
+    if (fileFor(key)) active.set(optionalCount+i+1,{
+      key, titleId:`hiddenPin${i}Title`, descriptionId:`hiddenPin${i}Description`,
+      label:`Hidden Pin ${i+1}`, optional:false
+    });
+  });
+  let assigned = 0, complete = 0;
+  for (const [number,meta] of sets) {
+    if (!meta.title) warnings.push(`Set ${number} is missing a title.`);
+    if (!meta.description) warnings.push(`Set ${number} is missing a description.`);
+    if (meta.title && meta.description) complete++;
+    const target = active.get(number);
+    if (!target) { warnings.push(`Set ${number} has no matching introduction, extra or hidden Pinterest image.`); continue; }
+    const prev = assignedPinMetadata.get(target.key);
+    // Re-validating unchanged sets does not undo individual manual edits.
+    if (!prev || prev.title !== meta.title) $(target.titleId).value = meta.title;
+    if (!prev || prev.description !== meta.description) $(target.descriptionId).value = meta.description;
+    assignedPinMetadata.set(target.key,meta); assigned++;
+  }
+  if (raw.trim() && total !== active.size) warnings.push(`Count mismatch for introduction/extra/hidden pins: ${active.size} uploaded Pinterest image(s), ${total} numbered set(s).`);
+  for (const [number,target] of active) {
+    if (raw.trim() && !sets.has(number) && !duplicates.has(number)) warnings.push(`${target.label} has no matching Set ${number}. Existing manual fields were kept.`);
+    // The two visible optional images may still be used without Pinterest metadata.
+    if (!raw.trim() && target.optional) continue;
+    if (!$(target.titleId).value.trim()) warnings.push(`${target.label} is missing a title.`);
+    if (!$(target.descriptionId).value.trim()) warnings.push(`${target.label} is missing a description.`);
+  }
+  const assignedKeys = new Set([...active].filter(([number]) => sets.has(number)).map(([,target])=>target.key));
+  for (const key of [...assignedPinMetadata.keys()]) {
+    if (!assignedKeys.has(key)) assignedPinMetadata.delete(key);
+  }
+  const status = $("pinMetadataStatus");
+  status.replaceChildren();
+  const summary = document.createElement("div");
+  summary.className = warnings.length ? "no" : "ok";
+  summary.textContent = `Extracted ${complete} complete title and description set(s); assigned ${assigned} set(s) to ${active.size} Pinterest image(s) (${optionalCount} introduction/extra, ${active.size-optionalCount} hidden).` +
+    (!raw.trim() && active.size ? " Manual fields are kept." : "");
+  status.appendChild(summary);
+  for (const warning of warnings) {
+    const line = document.createElement("div"); line.className = "no"; line.textContent = warning; status.appendChild(line);
+  }
+}
+$("pinMetadataBulk").addEventListener("input", () => {
+  pinMetadataDirty = !!$("pinMetadataBulk").value.trim();
+  $("pinMetadataStatus").textContent = "Click Validate and match to extract and assign the numbered sets.";
+  // Clearing the shared text restores the original listicle behavior, even
+  // when no extra validation click is necessary for the existing workflow.
+  if (!pinMetadataDirty) {
+    articlePinSets = [];
+    refresh();
+  }
+});
+$("bulkPins").addEventListener("change", e => {
+  addBulkPins(e.target.files);
+  e.target.value = "";
+});
+const bulkPinZone = $("bulkPinZone");
+bulkPinZone.addEventListener("dragover", e => { e.preventDefault(); if (!$("bulkPins").disabled) bulkPinZone.classList.add("over"); });
+bulkPinZone.addEventListener("dragleave", () => bulkPinZone.classList.remove("over"));
+bulkPinZone.addEventListener("drop", e => {
+  e.preventDefault(); bulkPinZone.classList.remove("over");
+  addBulkPins(e.dataTransfer.files);
+});
+
+/* ---------- Article parsing ---------- */
+function inline(t) {
+  return esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+const LABEL = /^image\s*content(?:\s+for\s+(?:the\s+)?(?:blog\s+)?post)?\s*(?::|[-\u2013\u2014]\s|$)\s*/i;
+const PROMPT = /^image\s*prompt(?:[^:\n]{0,40}:|\s*$)/i;
+const isNum = l => /^\d+[.)]\s+\S/.test(l);
+const looksHead = l => l.length <= 150 && !/[:;,]$/.test(l) && !(/\.$/.test(l) && l.split(/\s+/).length > 10);
+const ABBR = /\b(?:Mr|Mrs|Ms|Dr|Prof|vs|etc|St|No|e\.g|i\.e)\.$/i;
+
+// Splits a long paragraph at sentence ends into chunks of roughly 2 to 3 lines. Wording and markup are untouched.
+const openTags = c => (c.match(/<(?!br|img|hr)[a-z][^>]*>/gi) || []).length !== (c.match(/<\/[a-z][^>]*>/gi) || []).length;
+const unbalanced = c => (c.match(/\*\*/g) || []).length % 2 === 1 || (c.match(/\[/g) || []).length > (c.match(/\]/g) || []).length || openTags(c);
+function splitPara(t) {
+  if (t.length <= 260) return [t];
+  const sents = t.replace(/([.!?]["\u201d')\]]*)\s+/g, (m, p, off, str) => ABBR.test(str.slice(0, off + p.length)) ? m : p + "\u0001").split("\u0001").filter(Boolean);
+  const ch = []; let c = "";
+  for (const x of sents) {
+    if (c && !unbalanced(c) && (c + " " + x).length > 300) { ch.push(c); c = x; } else c = c ? c + " " + x : x;
+    if (c.length >= 170 && !unbalanced(c)) { ch.push(c); c = ""; }
+  }
+  if (c) { if (c.length < 70 && ch.length) ch[ch.length - 1] += " " + c; else ch.push(c); }
+  return ch;
+}
+
+function parseMd(text, o) {
+  o = o || {};
+  const lines = text.replace(/\r/g, "").split("\n"), blocks = [];
+  let title = "", para = [], list = null, skip = false;
+  const fp = () => {
+    if (!para.length) return;
+    const paragraphs = para; para = [];
+    paragraphs.forEach(t => (o.split ? splitPara(t) : [t]).forEach(c => blocks.push({ type: "html", html: "<p>" + inline(c) + "</p>" })));
+  };
+  const fl = () => { if (list) { blocks.push({ type: "html", html: `<${list.t}>` + list.items.map(i => "<li>" + inline(i) + "</li>").join("") + `</${list.t}>` }); list = null; } };
+  lines.forEach((raw, i) => {
+    let l = raw.trim(), m;
+    if (!l) { fp(); fl(); skip = false; return; }
+    if (LABEL.test(l)) { l = l.replace(LABEL, "").trim(); skip = false; if (!l) return; }
+    if (PROMPT.test(l)) { fp(); fl(); skip = true; return; }
+    if (skip) return;
+    if ((m = l.match(/^#\s+(.*)/))) { fp(); fl(); if (!title) title = m[1].trim(); return; }
+    if ((m = l.match(/^##\s+(.*)/))) { fp(); fl(); blocks.push({ type: "h2", text: m[1].trim() }); return; }
+    if ((m = l.match(/^(#{3,6})\s+(.*)/))) { fp(); fl(); const n = m[1].length; blocks.push({ type: "html", html: `<h${n}>${inline(m[2])}</h${n}>` }); return; }
+    if (o.plain && (i === 0 || !lines[i - 1].trim()) && l.length <= 80 && l.split(/\s+/).length <= 12 && !/[.!:;,]$/.test(l) && !/^([-*\u2022]|\d+[.)])\s/.test(l) && lines.slice(i + 1).some(x => x.trim())) {
+      fp(); fl();
+      if (/\?$/.test(l)) blocks.push({ type: "html", html: "<h3>" + inline(l) + "</h3>" }); else blocks.push({ type: "h2", text: l });
+      return;
+    }
+    if (o.auto && isNum(l) && looksHead(l)) {
+      const pv = (lines[i - 1] || "").trim(), nx = (lines[i + 1] || "").trim();
+      if (!(isNum(pv) || isNum(nx))) { fp(); fl(); blocks.push({ type: "h2", text: l }); return; }
+    }
+    if ((m = l.match(/^[-*\u2022]\s+(.*)/))) { fp(); if (!list || list.t !== "ul") { fl(); list = { t: "ul", items: [] }; } list.items.push(m[1]); return; }
+    if ((m = l.match(/^\d+[.)]\s+(.*)/))) { fp(); if (!list || list.t !== "ol") { fl(); list = { t: "ol", items: [] }; } list.items.push(m[1]); return; }
+    fl(); para.push(l);
+  });
+  fp(); fl();
+  return { title, blocks };
+}
+function parseHtml(text, o) {
+  o = o || {};
+  const doc = new DOMParser().parseFromString(text, "text/html");
+  doc.querySelectorAll("script,style,iframe,object,embed").forEach(e => e.remove());
+  doc.body.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => { if (/^on/i.test(a.name)) e.removeAttribute(a.name); }));
+  const blocks = []; let title = "";
+  for (const el of doc.body.children) {
+    const t = el.tagName; let tx = el.textContent.trim();
+    if (t === "H1") { if (!title) title = tx; continue; }
+    if (t === "H2") { blocks.push({ type: "h2", text: tx, html: el.innerHTML }); continue; }
+    if (PROMPT.test(tx)) continue;
+    if (LABEL.test(tx) && !el.children.length) { tx = tx.replace(LABEL, "").trim(); if (!tx) continue; el.textContent = tx; }
+    const plain = t === "P" && !el.children.length;
+    if (o.auto && plain && isNum(tx) && looksHead(tx)) { blocks.push({ type: "h2", text: tx }); continue; }
+    if (o.split && t === "P") { const parts = splitPara(el.innerHTML.trim()); if (parts.length > 1) { parts.forEach(c => blocks.push({ type: "html", html: "<p>" + c + "</p>" })); continue; } }
+    blocks.push({ type: "html", html: el.outerHTML });
+  }
+  return { title, blocks };
+}
+const parseAny = (t, o, re) => re.test(t) ? parseHtml(t, o) : parseMd(t, o);
+
+/* ---------- Matching ---------- */
+const normHead = s => s.toLowerCase().replace(/&/g, " and ").replace(/^\s*\d+\s*[.)_-]\s*/, "").replace(/[^a-z0-9]+/g, " ").trim();
+const normFile = s => normHead(s.replace(/\.[a-z0-9]{2,5}$/i, ""));
+const fkey = f => f.name + "|" + f.size;
+function score(a, b) {
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (b.length >= 3 && (a.includes(b) || b.includes(a))) return 0.9;
+  const A = new Set(a.split(" ")), B = new Set(b.split(" "));
+  const inter = [...A].filter(x => B.has(x)).length;
+  const j = inter / (A.size + B.size - inter);
+  return j >= 0.5 ? j * 0.8 : 0;
+}
+// ov holds manual choices (by heading) so they survive live re-processing.
+function autoMatch(heads, files, ov) {
+  const out = heads.map(() => ({ fi: -1, s: 0 })), used = new Set(), fixed = new Set();
+  heads.forEach((h, hi) => {
+    const o = ov[normHead(h.text)]; if (o === undefined) return;
+    fixed.add(hi);
+    if (o !== "none") { const fi = files.findIndex(f => fkey(f) === o); if (fi >= 0) { out[hi] = { fi, s: 1 }; used.add(fi); } }
+  });
+  const pairs = [];
+  heads.forEach((h, hi) => { if (fixed.has(hi)) return; files.forEach((f, fi) => { const s = score(normHead(h.text), normFile(f.name)); if (s > 0) pairs.push({ hi, fi, s }); }); });
+  pairs.sort((x, y) => y.s - x.s);
+  for (const p of pairs) if (out[p.hi].fi === -1 && !used.has(p.fi)) { out[p.hi] = { fi: p.fi, s: p.s }; used.add(p.fi); }
+  return out;
+}
+
+/* ---------- Process, build, live preview ---------- */
+let P = { title: "", intro: [], intro2: [], article: [], extra: [], concl: [] }, files = [], heads = [], match = [], ov = {};
+const blobs = new Map();
+const blobUrl = f => { if (!blobs.has(f)) blobs.set(f, URL.createObjectURL(f)); return blobs.get(f); };
+
+function cycleArticlePinMetadata(matches, sets) {
+  let assigned = 0;
+  return matches.map(m => {
+    if (!sets.length || !m || m.fi < 0 || !files[m.fi]) return null;
+    return sets[(assigned++) % sets.length];
+  });
+}
+function process() {
+  const sp = $("split").checked, secRe = /<(h2|h3|p|ul|ol)[\s>]/i;
+  const sec = (id, x) => { const t = $(id).value.trim(); return t ? parseAny(t, { split: sp, ...x }, secRe).blocks : []; };
+  const art = $("article").value.trim() ? parseAny($("article").value.trim(), { split: sp, auto: true }, /<h2[\s>]/i) : { title: "", blocks: [] };
+  // Conclusion: default H2 "Wrap Up" unless the text starts with its own heading; a heading with no body is ignored.
+  const isHd = b => b.type === "h2" || /^<h[1-6][\s>]/i.test(b.html || "");
+  let concl = sec("concl");
+  if (!concl.some(b => !isHd(b))) concl = [];
+  else if (!isHd(concl[0])) concl.unshift({ type: "h2", text: "Wrap Up" });
+  P = { title: art.title, intro: sec("intro"), intro2: sec("intro2"), article: art.blocks, extra: sec("extra", { auto: true, plain: true }), concl };
+  heads = P.article.filter(b => b.type === "h2");
+  match = autoMatch(heads, files, ov);
+  articlePinAssignments = cycleArticlePinMetadata(match, articlePinSets);
+}
+// imgFor(fileIndex) returns {url,id} or null. Same builder feeds the preview and the WordPress draft.
+function buildContent(imgFor, legacyArticleAlt = false, legacyHiddenPins = false) {
+  const out = [], hiddenPins = [];
+  // Use the supplied description verbatim for Pinterest Save, not a
+  // concatenated title. Keep the separate title and SEO fields unchanged.
+  // Hidden Pinterest images are added before the introduction, in the order shown in the form.
+  pinKeys.forEach((key,i) => {
+    const im = imgFor(key);
+    if (!im) return;
+    const title = $(`hiddenPin${i}Title`).value.trim();
+    const description = $(`hiddenPin${i}Description`).value.trim();
+    const alt = title || `Pinterest Pin ${i+1}`;
+    const pinDescription = description;
+    hiddenPins.push(`<img src="${esc(im.url)}" alt="${esc(alt)}" ${legacyHiddenPins ? 'style="display:none"' : `class="wp-hidden-pinterest-pin skip-lazy" loading="eager" data-no-lazy="1" data-pin-media="${esc(im.url)}"`}${title ? ` data-pin-title="${esc(title)}"` : ""}${pinDescription ? ` data-pin-description="${esc(pinDescription)}"` : ""}${im.id ? ` data-attachment-id="${im.id}"` : ""}>`);
+  });
+  if (legacyHiddenPins) out.push(...hiddenPins);
+  else if (hiddenPins.length) {
+    // Hide the group only: individual img tags retain their Pinterest media URL
+    // and eager-loading hint for sharing pickers. Do not hide the img itself.
+    out.push(`<div class="wp-hidden-pinterest-pins" style="display:none!important;height:0!important;overflow:hidden!important;margin:0!important;padding:0!important">${hiddenPins.join("\n")}</div>`);
+  }
+  const add = (blocks, withImg) => {
+    let hi = 0;
+    for (const b of blocks) {
+      if (b.type === "html") { out.push(b.html); continue; }
+      out.push("<h2>" + (b.html || inline(b.text)) + "</h2>");
+      if (withImg) {
+        const index = hi++, m = match[index], im = m && imgFor(m.fi);
+        if (im) {
+          const meta = articlePinAssignments[index];
+          const pinAttributes = meta ? ` data-pin-title="${esc(meta.title)}" data-pin-description="${esc(meta.description)}"` : "";
+          const image = `<img src="${esc(im.url)}" alt="${esc(legacyArticleAlt ? b.text : articleImageSeo(b.text).alt)}"${im.id ? ` class="wp-image-${im.id}"` : ""}${pinAttributes}/>`;
+          const previewImage = im.previewLogo ? `<span class="article-logo-wrap">${image}<canvas class="article-logo-overlay" aria-hidden="true" hidden></canvas></span>` : image;
+          out.push(`<figure class="wp-block-image size-large">${previewImage}</figure>`);
+        }
+      }
+    }
+  };
+  const addOptional = key => {
+    const im = imgFor(key);
+    if (im) {
+      const title = $(`${key}Title`)?.value.trim() || "";
+      const description = $(`${key}Description`)?.value.trim() || "";
+      const alt = title || imageLabel(key);
+      const pinDescription = description;
+      out.push(`<figure class="wp-block-image size-large"><img src="${esc(im.url)}" alt="${esc(alt)}"${title ? ` data-pin-title="${esc(title)}"` : ""}${pinDescription ? ` data-pin-description="${esc(pinDescription)}"` : ""}${im.id ? ` class="wp-image-${im.id}"` : ""}/></figure>`);
+    }
+  };
+  add(P.intro); addOptional("introImg"); add(P.intro2); add(P.article, true); addOptional("extraImg"); add(P.extra); add(P.concl);
+  return out.join("\n\n");
+}
+function gutenbergContent(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return Array.from(doc.body.childNodes).map(node => {
+    if (node.nodeType === 3 && !node.textContent.trim()) return "";
+    if (node.nodeType !== 1) return "<!-- wp:html -->\n" + (node.textContent || "") + "\n<!-- /wp:html -->";
+    const tag = node.tagName.toLowerCase();
+    if (tag === "p") {
+      node.style.marginBottom = "1em";
+      return '<!-- wp:paragraph {"style":{"spacing":{"margin":{"bottom":"1em"}}}} -->\n' + node.outerHTML + '\n<!-- /wp:paragraph -->';
+    }
+    if (/^h[2-6]$/.test(tag) && !node.attributes.length) {
+      const level = Number(tag[1]);
+      node.classList.add("wp-block-heading");
+      return "<!-- wp:heading" + (level === 2 ? "" : " " + JSON.stringify({level})) + " -->\n" + node.outerHTML + "\n<!-- /wp:heading -->";
+    }
+    return "<!-- wp:html -->\n" + node.outerHTML + "\n<!-- /wp:html -->";
+  }).filter(Boolean).join("\n\n");
+}
+
+const optionalKeys = ["introImg", "extraImg", "featuredImg", ...pinKeys];
+const imageNames = {introImg:"Between introduction parts", extraImg:"Before Extra section", featuredImg:"Featured image"};
+pinKeys.forEach((k,i) => { imageNames[k] = `Hidden Pinterest Pin ${i+1}`; });
+const fileFor = key => typeof key === "number" ? files[key] : $(key).files[0];
+const imageLabel = key => typeof key === "number" ? heads[match.findIndex(m => m.fi === key)].text : (pinKeys.includes(key) && $(`hiddenPin${pinKeys.indexOf(key)}Title`)?.value.trim()) || (fileFor(key)?.name || "").replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+/* SEO names are generated only for matched article/listicle images. */
+function articleImageSeo(heading) {
+  const cleanHeading = String(heading || "").replace(/^(?:\s*\d+\s*[.)_\-]\s*)+/, "").trim();
+  const mediaTitle = cleanHeading || String(heading || "").trim() || "Article image";
+  const full = ($("title").value.trim() || P.title || "").replace(/^\s*\d+[.)]?\s+/, "").trim();
+  // Use the core topic through "Women Over 50" when present, as requested;
+  // otherwise retain the complete title (without the listicle count).
+  const core = full.match(/^.*?\bwomen\s+over\s+50\b/i)?.[0] || full;
+  const alt = core ? mediaTitle + " — " + core : mediaTitle;
+  const slug = alt.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-+|-+$/g,"");
+  const stem = slug.length > 180 ? slug.slice(0,180).replace(/-[^-]*$/,"").replace(/-+$/,"") : slug;
+  return {alt, mediaTitle, stem: stem || "article-image"};
+}
+function articleUploadName(outputName, seo) {
+  if (!seo) return outputName;
+  const ext = outputName.match(/\.[a-z0-9]+$/i)?.[0] || "";
+  return seo.stem + ext.toLowerCase();
+}
+const uploadKeys = () => [...optionalKeys.filter(k => fileFor(k)), ...new Set(match.map(m => m.fi).filter(i => i >= 0))];
+function renderPreview() {
+  const any = P.intro.length + P.intro2.length + P.article.length + P.extra.length + P.concl.length;
+  if (!any && !optionalKeys.some(k => k !== "featuredImg" && fileFor(k))) { $("preview").innerHTML = `<p class="hint">The processed post appears here as you type.</p>`; return; }
+  const t = $("title").value.trim() || P.title;
+  const preview = $("preview"), scrollTop = preview.scrollTop;
+  preview.innerHTML = (t ? `<h1>${esc(t)}</h1>` : "") + buildContent(fi => fileFor(fi) ? { url: blobUrl(fileFor(fi)), id: 0, previewLogo: typeof fi === "number" } : null);
+  preview.scrollTop = scrollTop;
+  renderArticleLogoOverlays();
+}
+function refresh() {
+  process(); renderPreview(); scheduleLogoPreview();
+  if (!$("review").classList.contains("hide")) renderMatches();
+}
+let tm; const sched = () => { clearTimeout(tm); tm = setTimeout(refresh, 150); };
+["title", "intro", "intro2", "article", "extra", "concl", "introImgTitle", "introImgDescription", "extraImgTitle", "extraImgDescription"].forEach(id => $(id).addEventListener("input", sched));
+$("split").addEventListener("change", refresh);
+const clearIds = {introImg:"clearIntroImg", extraImg:"clearExtraImg", featuredImg:"clearFeaturedImg"};
+// Existing optional images and dynamically created pin cards use the same handler.
+function bindOptionalImage(k) {
+  const input = $(k), zone = $(k + "Zone"), preview = $(k + "Preview");
+  let thumb = null;
+  const update = () => {
+    if (thumb) URL.revokeObjectURL(thumb);
+    thumb = null; preview.replaceChildren();
+    const f = fileFor(k);
+    if (f) {
+      thumb = URL.createObjectURL(f);
+      const img = document.createElement("img"); img.src = thumb; img.alt = "Selected image";
+      const name = document.createElement("div"); name.className = "hint"; name.textContent = f.name;
+      preview.append(img, name);
+    }
+    if (!f && (k === "introImg" || k === "extraImg")) {
+      const empty = document.createElement("span"); empty.className = "hint"; empty.textContent = "No image selected"; preview.append(empty);
+    }
+    $(clearIds[k]).disabled = !f;
+    if (k === "introImg" || k === "extraImg") {
+      $("swapOptionalImages").disabled = !(fileFor("introImg") || fileFor("extraImg"));
+      if (!addingOptionalPair) {
+        if (!f) assignedPinMetadata.delete(k);
+        markPinterestSelectionChanged();
+      }
+    }
+    if (pinKeys.includes(k)) {
+      $(k + "Card").classList.toggle("hide", !f);
+      updatePinCount();
+    }
+    if (!addingPinBatch && !addingOptionalPair) refresh();
+  };
+  input.addEventListener("change", update);
+  const replace = $("replace" + k);
+  if (replace) replace.onclick = () => { if (!input.disabled) input.click(); };
+  if (zone) {
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+    zone.addEventListener("drop", e => {
+      e.preventDefault(); zone.classList.remove("over");
+      if (input.disabled) return;
+      const f = e.dataTransfer.files[0];
+      if (!f || !f.type.startsWith("image/")) return alert("Please drop an image file.");
+      const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; update();
+    });
+  }
+  $(clearIds[k]).onclick = () => {
+    input.value = "";
+    const i = pinKeys.indexOf(k);
+    if (i >= 0) {
+      $(`hiddenPin${i}Title`).value = "";
+      $(`hiddenPin${i}Description`).value = "";
+      assignedPinMetadata.delete(k);
+    }
+    update();
+  };
+  $(clearIds[k]).disabled = true;
+}
+optionalKeys.forEach(bindOptionalImage);
+
+/* ---------- Shared optional-image picker (same original two upload slots) ---------- */
+const pairKeys = ["introImg","extraImg"];
+function setInputFile(input, file) {
+  const dt = new DataTransfer();
+  if (file) dt.items.add(file);
+  input.files = dt.files;
+}
+function applyOptionalPair(next, swapMetadata = false) {
+  addingOptionalPair = true;
+  try {
+    if (swapMetadata) {
+      const previous = pairKeys.map(k => fileFor(k));
+      if (previous.filter(Boolean).length === 1) {
+        const from = pairKeys[previous.findIndex(Boolean)], to = pairKeys.find(k => k !== from);
+        const prior = assignedPinMetadata.get(from);
+        assignedPinMetadata.delete(from); assignedPinMetadata.delete(to);
+        if (prior) assignedPinMetadata.set(to,prior);
+      }
+      for (const suffix of ["Title","Description"]) {
+        const a = $("introImg" + suffix), b = $("extraImg" + suffix);
+        [a.value,b.value] = [b.value,a.value];
+      }
+    }
+    pairKeys.forEach((k,i) => setInputFile($(k),next[i]));
+    pairKeys.forEach(k => $(k).dispatchEvent(new Event("change")));
+  } finally { addingOptionalPair = false; }
+  if (!swapMetadata) {
+    pairKeys.forEach(k => { if (!fileFor(k)) assignedPinMetadata.delete(k); });
+    markPinterestSelectionChanged();
+  }
+  refresh();
+}
+function addOptionalPair(selected) {
+  if ($("optionalPairInput").disabled) return;
+  const all = Array.from(selected), images = all.filter(f => f.type.startsWith("image/"));
+  const status = $("optionalPairStatus");
+  if (!images.length || all.length !== images.length || images.length > 2) {
+    status.textContent = "Choose one or two image files only. Existing images were not changed."; return;
+  }
+  const next = pairKeys.map(k => fileFor(k));
+  if (images.length === 2) { next[0]=images[0]; next[1]=images[1]; }
+  else {
+    const free = next.findIndex(f => !f);
+    if (free < 0) { status.textContent = "Both positions are occupied. Use Replace or select two images together."; return; }
+    next[free] = images[0];
+  }
+  applyOptionalPair(next);
+  status.textContent = "Images assigned by selection order. Use Swap Images to interchange positions.";
+}
+function bindBatchDrop(zoneId,inputId,handler) {
+  const zone = $(zoneId), input = $(inputId);
+  zone.addEventListener("dragover", e => { e.preventDefault(); if (!input.disabled) zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", e => {
+    e.preventDefault(); zone.classList.remove("over");
+    if (!input.disabled) handler(e.dataTransfer.files);
+  });
+}
+$("optionalPairInput").onchange = e => { addOptionalPair(e.target.files); e.target.value = ""; };
+bindBatchDrop("optionalPairZone","optionalPairInput",addOptionalPair);
+$("swapOptionalImages").onclick = () => {
+  if ($("swapOptionalImages").disabled) return;
+  const [intro,extra] = pairKeys.map(k => fileFor(k));
+  applyOptionalPair([extra,intro],true);
+  $("optionalPairStatus").textContent = "Positions swapped. Pin titles and descriptions moved with their images.";
+};
+
+
+/* ---------- Article boundary quotation cleanup ---------- */
+function cleanParagraphParts(parts, html = false) {
+  const quote = html ? '(?:"|&quot;|&#0*34;|&#x0*22;)' : '"';
+  const leading = new RegExp('^(\\s*)(' + quote + ')','i');
+  const trailing = new RegExp('(' + quote + ')(\\s*)$','i');
+  // Remove redundant wrapping quote pairs; keep balanced internal quotations.
+  while (true) {
+    const active = parts.map((part,i) => part.trim() ? i : -1).filter(i => i >= 0);
+    if (!active.length) break;
+    const a = active[0], b = active[active.length-1];
+    const first = leading.test(parts[a]), last = trailing.test(parts[b]);
+    const count = parts.reduce((n,part) => n + (part.match(new RegExp(quote,'gi')) || []).length,0);
+    if (first && last && count >= 2) {
+      parts[a] = parts[a].replace(leading,'$1');
+      parts[b] = parts[b].replace(trailing,'$2');
+    } else {
+      if (count % 2 === 1) {
+        if (first) parts[a] = parts[a].replace(leading,'$1');
+        else if (last) parts[b] = parts[b].replace(trailing,'$2');
+      }
+      break;
+    }
+  }
+  return parts;
+}
+function cleanupArticleQuotes(text) {
+  if (/<(?:p|h[1-6]|ul|ol|div|blockquote)(?:\s|>)/i.test(text)) {
+    // Work on source text, not DOM reserialization: tags, attributes and whitespace stay intact.
+    return text.replace(/(<p\b(?:[^>"']|"[^"]*"|'[^']*')*>)([\s\S]*?)(<\/p\s*>)/gi,(_,open,body,close) => {
+      const tokens = body.split(/(<!--[\s\S]*?-->|<(?:[^>"']|"[^"]*"|'[^']*')*>)/g);
+      const indices = tokens.map((token,i) => i%2===0 ? i : -1).filter(i=>i>=0);
+      const parts = cleanParagraphParts(indices.map(i=>tokens[i]),true);
+      indices.forEach((i,j)=>tokens[i]=parts[j]);
+      return open+tokens.join("")+close;
+    });
+  }
+  // The article parser treats each ordinary line as a paragraph. Keep headings,
+  // lists, blockquotes, code fences, and the exact existing newline separators.
+  let fence = "";
+  return text.split(/(\r\n|\n|\r)/).map((line,i) => {
+    if (i%2) return line;
+    const trimmed = line.trim();
+    const f = trimmed.match(/^(`{3,}|~{3,})/);
+    if (f) { if (!fence) fence = f[1][0]; else if (fence === f[1][0]) fence = ""; return line; }
+    if (fence || !trimmed || /^(?:#{1,6}(?:\s|$)|[-*+•]\s|\d+[.)]\s|>\s|[-*_]{3,}$)/.test(trimmed)) return line;
+    return cleanParagraphParts([line])[0];
+  }).join("");
+}
+
+/* ---------- Validate + review ---------- */
+/* ---------- Listicle image drop zone and ordered thumbnail controls ---------- */
+let listicleReplaceIndex = -1;
+function renderListicleGallery() {
+  const gallery = $("listicleGallery");
+  gallery.replaceChildren();
+  files.forEach((file,i) => {
+    const tile = document.createElement("div"); tile.className = "listicle-card";
+    const thumbnail = document.createElement("div"); thumbnail.className = "image-thumbnail";
+    const image = document.createElement("img"); image.src = blobUrl(file); image.alt = "Listicle image " + (i+1); image.loading = "lazy";
+    const name = document.createElement("div"); name.className = "hint"; name.textContent = `${i+1}. ${file.name}`;
+    thumbnail.append(image,name);
+    const actions = document.createElement("div"); actions.className = "image-actions";
+    const replace = document.createElement("button"); replace.type = "button"; replace.textContent = "Replace";
+    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "Remove";
+    replace.onclick = () => {
+      if ($("imgs").disabled) return;
+      listicleReplaceIndex = i; $("listicleReplacement").value = ""; $("listicleReplacement").click();
+    };
+    remove.onclick = () => { if (!$("imgs").disabled) setListicleFiles(files.filter((_,j) => j !== i)); };
+    actions.append(replace,remove); tile.append(thumbnail,actions); gallery.append(tile);
+  });
+}
+function setListicleFiles(selected, warning = "") {
+  blobs.forEach(u => URL.revokeObjectURL(u)); blobs.clear();
+  files = Array.from(selected);
+  const dt = new DataTransfer(); files.forEach(f => dt.items.add(f));
+  $("imgs").files = dt.files;
+  $("imgCount").textContent = (files.length ? files.length + " image(s) selected." : "No images selected.") +
+    " Name each file after its heading for automatic matching." + (warning ? " " + warning : "");
+  renderListicleGallery(); refresh();
+}
+function acceptListicleFiles(selected) {
+  if ($("imgs").disabled) return;
+  const all = Array.from(selected), images = all.filter(f => f.type.startsWith("image/"));
+  if (!images.length) { $("imgCount").textContent = "Choose image files. Existing selection was not changed."; return; }
+  setListicleFiles(images,all.length !== images.length ? `${all.length-images.length} non-image file(s) skipped.` : "");
+}
+$("imgs").onchange = e => acceptListicleFiles(e.target.files);
+bindBatchDrop("listicleZone","imgs",acceptListicleFiles);
+$("listicleReplacement").onchange = e => {
+  const file = e.target.files[0], i = listicleReplaceIndex;
+  listicleReplaceIndex = -1;
+  if (!file || $("imgs").disabled || i < 0 || i >= files.length) return;
+  if (!file.type.startsWith("image/")) { $("imgCount").textContent = "Choose an image file to replace it."; return; }
+  // Preserve the chosen image slot and any current heading assignment on replacement.
+  process();
+  const previous = files[i], next = files.slice();
+  next[i] = file;
+  heads.forEach((h,j) => { if (match[j]?.fi === i) ov[normHead(h.text)] = fkey(file); });
+  for (const key of Object.keys(ov)) if (ov[key] === fkey(previous)) ov[key] = fkey(file);
+  setListicleFiles(next);
+};
+function msg(html, cls) { $("parseMsg").innerHTML = `<div class="box ${cls || ""}">${html}</div>`; }
+
+$("parse").onclick = () => {
+  $("review").classList.add("hide");
+  $("article").value = cleanupArticleQuotes($("article").value);
+  validatePinterestMetadata();
+  process(); renderPreview(); scheduleLogoPreview();
+  if (!$("article").value.trim()) return msg("Paste the article first.", "e");
+  if (!$("title").value.trim() && P.title) $("title").value = P.title;
+  if (!$("title").value.trim()) return msg("Add a post title, or start the article with a # Title line.", "e");
+  if (!heads.length) return msg("No H2 headings found. Number your headings (1. Title), or use ## Heading or &lt;h2&gt; tags.", "e");
+  renderMatches();
+  msg(`Found ${heads.length} H2 headings, ${files.length} article image(s), and ${optionalKeys.filter(k => fileFor(k)).length} optional image(s). Check the matches below.`);
+};
+
+function renderMatches() {
+  const metadataSummary = $("articlePinMetadataSummary");
+  const metadataCount = articlePinAssignments.filter(Boolean).length;
+  metadataSummary.hidden = !articlePinSets.length && !$("pinMetadataBulk").value.trim();
+  metadataSummary.textContent = articlePinSets.length
+    ? `Article Pinterest metadata: ${metadataCount} matched image(s) assigned from ${articlePinSets.length} complete set(s), repeated in article order. The fields below are verification only; they will not appear as visible article text.`
+    : "Article Pinterest metadata: no complete, unambiguous numbered sets to assign. Check the Pinterest validation messages.";
+  $("matches").innerHTML = heads.map((h, i) => {
+    const m = match[i];
+    const opts = `<option value="-1">No image</option>` + files.map((f, fi) => `<option value="${fi}" ${m.fi === fi ? "selected" : ""}>${esc(f.name)}</option>`).join("");
+    const tag = m.fi < 0 ? `<span class="no">None</span>` : m.s >= 0.9 ? `<span class="ok">Match</span>` : `<span class="no">Check</span>`;
+    const meta = articlePinAssignments[i];
+    const pinReview = meta ? `<div class="review-pin-meta"><div class="pin-review-set">Pinterest Set ${meta.number}</div><div><strong>Title:</strong> ${esc(meta.title)}</div><div class="pin-review-description"><strong>Description:</strong> ${esc(meta.description)}</div></div>` : "";
+    return `<div class="m"><div class="h">${esc(h.text)}</div><select data-i="${i}" aria-label="Image for ${esc(h.text)}">${opts}</select><div class="tag">${tag}</div>${pinReview}</div>`;
+  }).join("");
+  $("matches").querySelectorAll("select").forEach(s => s.onchange = () => {
+    const key = normHead(heads[+s.dataset.i].text);
+    ov[key] = +s.value < 0 ? "none" : fkey(files[+s.value]);
+    refresh();
+  });
+  const used = new Set(match.map(m => m.fi));
+  const left = files.filter((_, i) => !used.has(i)).map(f => f.name);
+  $("unused").textContent = [left.length ? "Not uploaded (no heading matched): " + left.join(", ") : "", ...optionalKeys.filter(k => fileFor(k)).map(k => imageNames[k] + ": " + fileFor(k).name)].filter(Boolean).join(" | ");
+  $("review").classList.remove("hide");
+}
+
+/* ---------- Listicle image logo (reference tool defaults) ---------- */
+function listicleLogoSettings() {
+  if (!$("logoEnabled").checked) return null;
+  const lines = $("logoText").value.split(/\r?\n/).filter(t => t.trim() !== "").map(t => t.toUpperCase());
+  if (!lines.length) return null;
+  const size = Number($("logoSize").value), font = $("logoFont").value;
+  const align = $("logoAlign").value, anchor = $("logoAnchor").value;
+  if (!Number.isInteger(size) || size < 4 || size > 600 ||
+      !["left","center","right"].includes(align) || !["tl","tr","bl","br"].includes(anchor) || !font) {
+    throw new Error("Enter valid listicle logo settings (text size 4–600 px)");
+  }
+  return {lines,size,font,align,anchor};
+}
+async function loadLogoFont(logo) {
+  if (!logo || !document.fonts?.load) return;
+  // Match the source tool: League Spartan when available, with its declared fallbacks.
+  await document.fonts.load("700 20px " + logo.font).catch(() => {});
+}
+function drawListicleLogo(c, w, h, logo) {
+  const s = w / 1024;
+  const linePercents = [100,100,72];
+  const sizes = logo.lines.map((_, i) => logo.size * s * linePercents[Math.min(i,2)] / 100);
+  const spacing = -2 * s;
+  const setFont = i => {
+    c.font = `700 ${sizes[i]}px ${logo.font}`;
+    try { c.letterSpacing = spacing + "px"; } catch (e) {}
+  };
+  c.save();
+  try {
+    c.globalAlpha = 1; c.textBaseline = "alphabetic";
+    const widths = logo.lines.map((t,i) => { setFont(i); return c.measureText(t).width - spacing; });
+    const bw = Math.max(...widths,1);
+    const tops = []; let y=0;
+    sizes.forEach(size => { tops.push(y); y += size * .84; });
+    const last = sizes.length-1, bh = tops[last] + sizes[last] * .72;
+    const x0 = logo.anchor.includes("l") ? 30*s : w - 34*s - bw;
+    const y0 = logo.anchor.includes("t") ? 30*s : h - 104*s - bh;
+    c.fillStyle = "#ffffff"; c.shadowColor = "rgba(0,0,0,1)"; c.shadowBlur = 5*s; c.shadowOffsetY = s;
+    logo.lines.forEach((t,i) => {
+      setFont(i);
+      let x=x0;
+      if (logo.align === "center") x += (bw-widths[i])/2;
+      if (logo.align === "right") x += bw-widths[i];
+      c.fillText(t,x,y0+tops[i]+sizes[i]*.72);
+    });
+  } finally { c.restore(); }
+}
+
+/* ---------- Lightweight live sample for the exact logo settings ---------- */
+let logoPreviewTimer, logoPreviewVersion = 0, lastLogoPreviewFile, lastLogoPreviewSettings;
+function scheduleLogoPreview() {
+  const file = files[match.find(m => m.fi >= 0)?.fi] || files[0] || null;
+  const signature = JSON.stringify([$("logoEnabled").checked, ...["logoText","logoFont","logoSize","logoAlign","logoAnchor"].map(id => $(id).value)]);
+  if (file === lastLogoPreviewFile && signature === lastLogoPreviewSettings) return;
+  lastLogoPreviewFile = file; lastLogoPreviewSettings = signature;
+  const version = ++logoPreviewVersion;
+  clearTimeout(logoPreviewTimer);
+  logoPreviewTimer = setTimeout(() => renderLogoSample(file,version),100);
+}
+async function renderLogoSample(file,version) {
+  let bitmap;
+  try {
+    const logo = listicleLogoSettings();
+    await loadLogoFont(logo);
+    if (file) bitmap = await createImageBitmap(file);
+    if (version !== logoPreviewVersion) return;
+    const sample = $("logoSample");
+    const scale = bitmap ? Math.min(440 / bitmap.width, 560 / bitmap.height) : 1;
+    sample.width = bitmap ? Math.max(1,Math.round(bitmap.width * scale)) : 320;
+    sample.height = bitmap ? Math.max(1,Math.round(bitmap.height * scale)) : 360;
+    const ctx = sample.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+    ctx.fillStyle = "#414945"; ctx.fillRect(0,0,sample.width,sample.height);
+    if (bitmap) ctx.drawImage(bitmap,0,0,sample.width,sample.height);
+    if (logo) drawListicleLogo(ctx,sample.width,sample.height,logo);
+    $("logoSampleStatus").textContent = logo ? (file ? file.name : "Sample on a plain background") : ($("logoEnabled").checked ? "No logo (text is empty)" : "Logo OFF — original image");
+  } catch(e) {
+    if (version === logoPreviewVersion) $("logoSampleStatus").textContent = "Logo preview unavailable: " + e.message;
+  } finally { bitmap?.close(); }
+}
+// The transparent canvas contains only the watermark, avoiding re-encoding or
+// decoding every photo just to show the live article preview.
+let articleLogoVersion = 0;
+async function renderArticleLogoOverlays() {
+  const version = ++articleLogoVersion;
+  const wrappers = [...$("preview").querySelectorAll(".article-logo-wrap")];
+  wrappers.forEach(wrap => {
+    const canvas = wrap.querySelector("canvas");
+    canvas.hidden = true;
+    canvas.width = canvas.height = 1;
+  });
+  let logo;
+  try { logo = listicleLogoSettings(); } catch (e) { return; }
+  if (!logo || !wrappers.length) return;
+  await loadLogoFont(logo);
+  if (version !== articleLogoVersion) return;
+  for (const wrap of wrappers) {
+    const img = wrap.querySelector("img"), canvas = wrap.querySelector("canvas");
+    const paint = () => {
+      if (version !== articleLogoVersion || !wrap.isConnected || !img.naturalWidth || !img.naturalHeight) return;
+      // Resolution is bounded; all logo metrics scale with the actual image width.
+      const scale = Math.min(1,768/img.naturalWidth,1152/img.naturalHeight);
+      canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      drawListicleLogo(ctx,canvas.width,canvas.height,logo);
+      canvas.hidden = false;
+    };
+    img.addEventListener("load",paint,{once:true});
+    if (img.complete) paint();
+  }
+}
+const logoFieldIds = ["logoText","logoFont","logoSize","logoAlign","logoAnchor"];
+const compressionFieldIds = ["compressFormat","compressQuality","compressWidth","compressHeight","compressTarget","compressUpscale"];
+function syncProcessingSwitches() {
+  const logoOn = $("logoEnabled").checked, compressOn = $("compressionEnabled").checked;
+  $("logoToggleLabel").textContent = logoOn ? "Logo ON" : "Logo OFF";
+  $("compressionToggleLabel").textContent = compressOn ? "Compression ON" : "Compression OFF";
+  logoFieldIds.forEach(id => { $(id).disabled = !logoOn; });
+  compressionFieldIds.forEach(id => { $(id).disabled = !compressOn; });
+}
+function updateLogoPreviews() { scheduleLogoPreview(); renderArticleLogoOverlays(); }
+logoFieldIds.forEach(id => {
+  $(id).addEventListener("input",updateLogoPreviews);
+  $(id).addEventListener("change",updateLogoPreviews);
+});
+$("logoEnabled").addEventListener("change", () => { syncProcessingSwitches(); updateLogoPreviews(); });
+$("compressionEnabled").addEventListener("change",syncProcessingSwitches);
+
+/* ---------- Local image compression ---------- */
+$("compressQuality").addEventListener("input", () => {
+  $("compressQualityValue").textContent = $("compressQuality").value;
+});
+function compressionSettings() {
+  if (!$("compressionEnabled").checked) return null;
+  const format = $("compressFormat").value, quality = Number($("compressQuality").value);
+  const width = Number($("compressWidth").value), height = Number($("compressHeight").value);
+  const rawTarget = $("compressTarget").value.trim();
+  const target = rawTarget === "" ? 0 : Number(rawTarget) * 1000;
+  if (!["webp","jpeg","png"].includes(format) || !Number.isInteger(quality) || quality < 1 || quality > 100 ||
+      !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 || width > 12000 || height > 12000 ||
+      !Number.isFinite(target) || (rawTarget !== "" && target < 1000) || $("compressTarget").validity.badInput) {
+    throw new Error("Enter valid compression dimensions, quality and optional target KB (at least 1)");
+  }
+  return {format, quality, width, height, target, upscale: $("compressUpscale").checked};
+}
+function compressedName(file, format) {
+  return file.name.replace(/\.[^.]+$/, "") + "." + (format === "jpeg" ? "jpg" : format);
+}
+function encodeCompressed(canvas, type, quality) {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (!blob || blob.type !== type || !blob.size) reject(new Error("Output format is not supported by this browser"));
+    else resolve(blob);
+  }, type, quality));
+}
+function preparedImageName(file, settings, logo) {
+  return settings ? compressedName(file,settings.format) : logo ? compressedName(file,"png") : file.name;
+}
+async function compressForUpload(file, settings, logo = null) {
+  if (!settings && !logo) return {file, width:null, height:null, exceeded:false, unchanged:true};
+  let bitmap, canvas, marked;
+  try {
+    bitmap = await createImageBitmap(file);
+    // Composite the text at the original resolution before resize and final encoding.
+    if (logo) {
+      marked = document.createElement("canvas"); marked.width = bitmap.width; marked.height = bitmap.height;
+      const mx = marked.getContext("2d");
+      if (!mx) throw new Error("Unable to create listicle logo canvas");
+      mx.drawImage(bitmap,0,0);
+      drawListicleLogo(mx,marked.width,marked.height,logo);
+      if (!settings) {
+        // A new watermark cannot be added without encoding; PNG is lossless
+        // and retains the original dimensions when compression is disabled.
+        const blob = await encodeCompressed(marked,"image/png",1);
+        return {file:new File([blob],preparedImageName(file,null,logo),{type:"image/png",lastModified:file.lastModified}),
+          width:bitmap.width,height:bitmap.height,exceeded:false};
+      }
+    }
+    const scale = Math.min(settings.width / bitmap.width, settings.height / bitmap.height, settings.upscale ? Infinity : 1);
+    const width = Math.max(1, Math.round(bitmap.width * scale)), height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Unable to create image canvas");
+    if (settings.format === "jpeg") { ctx.fillStyle = "white"; ctx.fillRect(0,0,width,height); }
+    if (marked) ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(marked || bitmap,0,0,width,height);
+    if (marked) marked.width = marked.height = 1;
+    const type = "image/" + settings.format;
+    let quality = settings.quality / 100, blob = await encodeCompressed(canvas,type,quality);
+    if (settings.target && settings.format !== "png" && blob.size > settings.target) {
+      let low = Math.min(.35, quality), high = quality;
+      blob = await encodeCompressed(canvas,type,low);
+      if (blob.size <= settings.target) {
+        for (let j = 0; j < 7; j++) {
+          const mid = (low + high) / 2, candidate = await encodeCompressed(canvas,type,mid);
+          if (candidate.size <= settings.target) { low = mid; blob = candidate; }
+          else high = mid;
+        }
+      }
+    }
+    return {file: new File([blob], compressedName(file,settings.format), {type, lastModified: file.lastModified}),
+      width, height, exceeded: !!settings.target && blob.size > settings.target};
+  } catch (e) {
+    throw new Error("Cannot process " + file.name + ": " + e.message);
+  } finally {
+    bitmap?.close();
+    if (marked) marked.width = marked.height = 1;
+    if (canvas) canvas.width = canvas.height = 1;
+  }
+}
+/* ---------- Embedded image metadata cleanup (no pixel recompression) ---------- */
+const metaText = (a,p,n) => String.fromCharCode(...a.subarray(p,p+n));
+function metaConcat(parts) {
+  const result = new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
+  let offset=0; for (const part of parts) { result.set(part,offset); offset+=part.length; }
+  return result;
+}
+function metaRequire(ok) { if (!ok) throw new Error("Invalid or truncated image structure"); }
+function exifOrientation(a) {
+  if (metaText(a,0,6)==="Exif\0\0") a=a.subarray(6);
+  if (a.length<8) return 1;
+  const v=new DataView(a.buffer,a.byteOffset,a.byteLength);
+  const order=metaText(a,0,2), le=order==="II";
+  if ((!le && order!=="MM") || v.getUint16(2,le)!==42) return 1;
+  const off=v.getUint32(4,le); if (off>a.length-2) return 1;
+  const count=v.getUint16(off,le);
+  for (let i=0;i<count;i++) {
+    const p=off+2+i*12; if (p+12>a.length) break;
+    if (v.getUint16(p,le)===0x112 && v.getUint16(p+2,le)===3 && v.getUint32(p+4,le)===1) {
+      const o=v.getUint16(p+8,le); return o>=1 && o<=8 ? o : 1;
+    }
+  }
+  return 1;
+}
+function orientationOnlyExif(o) {
+  // Keep only a non-identifying orientation tag if needed to avoid rotating
+  // an already-compressed photograph. No GPS, dates, author, or device tags.
+  return Uint8Array.of(73,73,42,0,8,0,0,0,1,0,18,1,3,0,1,0,0,0,o,0,0,0,0,0,0,0);
+}
+function cleanJpeg(a) {
+  const out=[a.subarray(0,2)]; let p=2, ended=false;
+  while (p<a.length) {
+    const start=p; metaRequire(a[p++]===255);
+    while (p<a.length && a[p]===255) p++;
+    metaRequire(p<a.length);
+    const marker=a[p++];
+    if (marker===0xd9) { out.push(a.subarray(start,p)); ended=true; break; }
+    if (marker===1 || (marker>=0xd0 && marker<=0xd7)) {out.push(a.subarray(start,p)); continue;}
+    metaRequire(marker!==0 && marker!==0xd8 && p+2<=a.length);
+    const length=a[p]*256+a[p+1]; metaRequire(length>=2 && p+length<=a.length);
+    const data=a.subarray(p+2,p+length); p+=length;
+    if (marker===0xe1 && metaText(data,0,6)==="Exif\0\0") {
+      const o=exifOrientation(data);
+      if (o!==1) {
+        const payload=metaConcat([data.subarray(0,6),orientationOnlyExif(o)]);
+        out.push(Uint8Array.of(255,225,0,payload.length+2),payload);
+      }
+    } else if (marker===0xe0 && metaText(data,0,5)==="JFIF\0" && data.length>=14) {
+      // Preserve JFIF density, discard its optional embedded thumbnail.
+      const header=data.slice(0,14); header[12]=header[13]=0;
+      out.push(Uint8Array.of(255,224,0,16),header);
+    } else if ((marker===0xe2 && metaText(data,0,12)==="ICC_PROFILE\0") ||
+        (marker===0xee && metaText(data,0,5)==="Adobe") ||
+        (!(marker>=0xe0 && marker<=0xef) && marker!==0xfe)) {
+      out.push(a.subarray(start,p));
+    }
+    if (marker===0xda) {
+      const scan=p;
+      while (p<a.length) {
+        if (a[p]!==255) {p++;continue;}
+        let q=p+1; while(q<a.length && a[q]===255) q++;
+        metaRequire(q<a.length);
+        if (a[q]===0 || (a[q]>=0xd0 && a[q]<=0xd7)) {p=q+1;continue;}
+        break;
+      }
+      out.push(a.subarray(scan,p));
+    }
+  }
+  metaRequire(ended); return metaConcat(out);
+}
+function pngCrc(a) {
+  let c=0xffffffff;
+  for (const b of a) { c^=b; for(let j=0;j<8;j++) c=(c>>>1)^((c&1)?0xedb88320:0); }
+  return (c^0xffffffff)>>>0;
+}
+function pngChunk(type,data) {
+  const result=new Uint8Array(12+data.length), v=new DataView(result.buffer);
+  v.setUint32(0,data.length); result.set(new TextEncoder().encode(type),4); result.set(data,8);
+  v.setUint32(8+data.length,pngCrc(result.subarray(4,8+data.length))); return result;
+}
+function cleanPng(a) {
+  const out=[a.subarray(0,8)], v=new DataView(a.buffer,a.byteOffset,a.byteLength);
+  const retain=new Set(["PLTE","tRNS","cHRM","gAMA","iCCP","sBIT","sRGB","bKGD","pHYs","sPLT","hIST","acTL","fcTL","fdAT","cICP","mDCv","cLLi"]);
+  let p=8,ended=false;
+  while (p+12<=a.length) {
+    const n=v.getUint32(p), type=metaText(a,p+4,4); metaRequire(n<=a.length-p-12);
+    const end=p+n+12;
+    if (type==="eXIf") {
+      const o=exifOrientation(a.subarray(p+8,p+8+n)); if(o!==1) out.push(pngChunk(type,orientationOnlyExif(o)));
+    } else if (retain.has(type) || (a[p+4]&32)===0) out.push(a.subarray(p,end));
+    p=end; if(type==="IEND"){ended=true;break;}
+  }
+  metaRequire(ended); return metaConcat(out);
+}
+function webpChunk(type,data) {
+  const result=new Uint8Array(8+data.length+(data.length%2)), v=new DataView(result.buffer);
+  result.set(new TextEncoder().encode(type),0); v.setUint32(4,data.length,true); result.set(data,8); return result;
+}
+function cleanWebp(a) {
+  const v=new DataView(a.buffer,a.byteOffset,a.byteLength), end=v.getUint32(4,true)+8;
+  metaRequire(end<=a.length && end>=12);
+  const out=[]; let p=12, extended=null, hasExif=false;
+  const retain=new Set(["VP8 ","VP8L","ALPH","ICCP","ANIM","ANMF"]);
+  while(p+8<=end) {
+    const type=metaText(a,p,4), n=v.getUint32(p+4,true), next=p+8+n+(n%2);
+    metaRequire(next<=end);
+    const data=a.subarray(p+8,p+8+n);
+    if(type==="VP8X"){metaRequire(n===10);extended=data.slice();out.push(extended);}
+    else if(type==="EXIF"){
+      const o=exifOrientation(data);
+      if(o!==1){hasExif=true;out.push(webpChunk(type,orientationOnlyExif(o)));}
+    } else if(retain.has(type)) out.push(a.subarray(p,next));
+    p=next;
+  }
+  metaRequire(p===end);
+  if(extended) {
+    extended[0]=(extended[0]&~12)|(hasExif?8:0);
+    out[out.indexOf(extended)]=webpChunk("VP8X",extended);
+  }
+  const head=a.slice(0,12);
+  new DataView(head.buffer).setUint32(4,4+out.reduce((n,x)=>n+x.length,0),true);
+  return metaConcat([head,...out]);
+}
+function cleanGif(a) {
+  metaRequire(a.length>=13);
+  let p=13+((a[10]&128)?3*(2**((a[10]&7)+1)):0);
+  metaRequire(p<=a.length); const out=[a.subarray(0,p)]; let ended=false;
+  function blocks() {
+    while(p<a.length){const n=a[p++]; if(!n)return; metaRequire(p+n<=a.length);p+=n;}
+    metaRequire(false);
+  }
+  while(p<a.length){
+    const start=p, kind=a[p++];
+    if(kind===0x3b){out.push(a.subarray(start,p));ended=true;break;}
+    if(kind===0x2c){
+      metaRequire(p+9<=a.length); const flags=a[p+8]; p+=9;
+      if(flags&128)p+=3*(2**((flags&7)+1));
+      metaRequire(p<a.length);p++;blocks();out.push(a.subarray(start,p));
+    } else if(kind===0x21){
+      metaRequire(p<a.length); const label=a[p++];
+      const app=label===0xff && a[p]===11 ? metaText(a,p+1,11):"";
+      blocks();
+      if(label===0xf9 || label===0x01 || ["NETSCAPE2.0","ANIMEXTS1.0","ICCRGBG1012"].includes(app))out.push(a.subarray(start,p));
+    } else metaRequire(false);
+  }
+  metaRequire(ended);return metaConcat(out);
+}
+async function cleanImageMetadata(file) {
+  const a=new Uint8Array(await file.arrayBuffer()); let cleaned;
+  if(a[0]===255 && a[1]===216) cleaned=cleanJpeg(a);
+  else if(a[0]===137 && metaText(a,1,7)==="PNG\r\n\x1a\n") cleaned=cleanPng(a);
+  else if(metaText(a,0,4)==="RIFF" && metaText(a,8,4)==="WEBP") cleaned=cleanWebp(a);
+  else if(["GIF87a","GIF89a"].includes(metaText(a,0,6))) cleaned=cleanGif(a);
+  else throw new Error("Metadata cleanup supports JPEG, PNG, WebP and GIF. Enable compression to convert this image before upload.");
+  const unchanged=cleaned.length===a.length && cleaned.every((b,i)=>b===a[i]);
+  return {file:unchanged?file:new File([cleaned],file.name,{type:file.type,lastModified:file.lastModified}),removed:Math.max(0,a.length-cleaned.length),changed:!unchanged};
+}
+
+const formatKB = n => (n / 1000).toFixed(1) + " KB";
+
+/* ---------- Upload + draft (only after explicit confirmation) ---------- */
+function log(t, cls) { const d = document.createElement("div"); if (cls) d.className = cls; d.textContent = t; $("log").appendChild(d); }
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const digest = async data => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data)), x => x.toString(16).padStart(2,"0")).join("");
+let busy = false;
+async function runUpload(resume) {
+  if (busy) return;
+  if (pinMetadataDirty) return alert("Click Validate and match to assign your updated Pinterest sets before uploading.");
+  const site = cur(); if (!site) return alert("Choose a site first.");
+  process();
+  const title = $("title").value.trim() || P.title, slug = $("slug").value.trim();
+  if (!heads.length || !title) return alert("Add a title and headings first.");
+  const idx = uploadKeys(), count = idx.length;
+  const items = idx.map(k => ({k, f:fileFor(k), label:imageLabel(k),
+    seo: typeof k === "number" ? articleImageSeo(imageLabel(k)) : null}));
+  // Retain the original HTML identity so existing upload jobs can still resume.
+  const template = buildContent(k => fileFor(k) ? ({url:"https://placeholder.invalid/"+k,id:0}) : null, true, true);
+  const featured = $("feat").checked, firstKey = match.find(m => m.fi >= 0)?.fi;
+  busy = true;
+  const controls = [...document.querySelectorAll("input,textarea,select,button")].map(el => [el,el.disabled]);
+  controls.forEach(([el]) => el.disabled = true);
+  $("out").classList.remove("hide"); $("log").innerHTML = ""; $("result").innerHTML = "";
+  let job, key;
+  const save = () => localStorage.setItem(key, JSON.stringify(job));
+  try {
+    if (!globalThis.crypto?.subtle) throw new Error("This browser does not support secure file hashing here. Open the HTML directly in a current Chrome or Edge browser.");
+    const settings = compressionSettings();
+    const logo = items.some(item => typeof item.k === "number") ? listicleLogoSettings() : null;
+    const signatures = [];
+    for (const item of items) signatures.push([item.k,item.f.name,item.label,await digest(await item.f.arrayBuffer())]);
+    const jobIdentity = [site.url,site.user,title,slug,template,featured,firstKey,signatures];
+    const legacyKey = "wpResume:" + await digest(new TextEncoder().encode(JSON.stringify(jobIdentity)));
+    const compressionIdentity = settings ? [...jobIdentity,"local-compress-v1",settings] : [...jobIdentity,"no-compression-v1"];
+    const compressionKey = settings ? "wpResume:" + await digest(new TextEncoder().encode(JSON.stringify(compressionIdentity))) : legacyKey;
+    key = logo ? "wpResume:" + await digest(new TextEncoder().encode(JSON.stringify([...compressionIdentity,"listicle-logo-v1",logo]))) : compressionKey;
+    const preSeoKey = key;
+    if (items.some(item => item.seo)) {
+      key = "wpResume:" + await digest(new TextEncoder().encode(JSON.stringify([preSeoKey,"article-image-seo-v1",items.map(item => item.seo)])));
+    }
+    const preCleanupKey = key;
+    if (items.length) key = "wpResume:" + await digest(new TextEncoder().encode(JSON.stringify([preCleanupKey,"embedded-metadata-clean-v1"])));
+    job = JSON.parse(localStorage.getItem(key) || "null");
+    for (const previousKey of new Set([legacyKey,compressionKey,preSeoKey,preCleanupKey])) {
+      if (previousKey === key || job) continue;
+      const previousJob = JSON.parse(localStorage.getItem(previousKey) || "null");
+      if (previousJob?.done) { $("result").textContent = "This draft was already saved: post ID " + previousJob.done; return; }
+      if (previousJob && (Object.keys(previousJob.media || {}).length || previousJob.pending !== null || previousJob.draftPending)) {
+        throw new Error("An earlier upload exists for this exact article. Finish or check that upload using its original settings or earlier tool before starting a new upload");
+      }
+    }
+    if (job?.done) { $("result").textContent = "This draft was already saved: post ID " + job.done; return; }
+    if (resume && !job) throw new Error("No saved upload for this exact article, image selection, compression and logo settings. Restore the same inputs and settings or start a new upload.");
+    if (!job) job = {media:{},pending:null,draftPending:false};
+    if (!confirm(`Create or resume DRAFT on ${site.name}? ${Object.keys(job.media).length} of ${count} images already recorded. Logo: ${logo ? "ON" : "OFF"}. Compression: ${settings ? "ON" : "OFF"}. Nothing will be published.`)) return;
+    save();
+    log("Verifying authentication...");
+    const me = await wp(site,"/users/me?context=edit");
+    if (!me.id) throw new Error("Authentication not confirmed.");
+    if (me.capabilities && (!me.capabilities.edit_posts || (count && !me.capabilities.upload_files))) throw new Error("Missing upload or post permissions.");
+    if (job.draftPending) {
+      if (!confirm("Previous draft request was not confirmed. Check WordPress Posts now. Continue ONLY if no draft was created. Cancel if unsure.")) return;
+      job.draftPending=false; save();
+    }
+    if (job.pending !== null) {
+      const item = items.find(x => String(x.k) === String(job.pending));
+      const answer = prompt("Check WordPress Media Library for: " + articleUploadName(preparedImageName(item.f,settings,typeof item.k === "number" ? logo : null),item.seo) + ". If already uploaded, enter its attachment ID. If definitely absent, type MISSING. Cancel if unsure.");
+      if (answer === null) return;
+      if (/^[1-9]\d*$/.test(answer.trim())) {
+        const d = await wp(site,"/media/"+answer.trim());
+        if (!d.id || !d.source_url || d.media_type !== "image") throw new Error("Attachment is not a valid image.");
+        if (!confirm("Reuse this image? " + d.source_url)) return;
+        job.media[item.k]={id:d.id,url:d.source_url};
+      } else if (answer.trim() !== "MISSING") throw new Error("Enter a valid attachment ID or MISSING.");
+      job.pending=null; save();
+    }
+    // Prepare every outstanding image locally before the first WordPress media upload.
+    const prepared = new Map();
+    const remaining = items.filter(item => !job.media[item.k]);
+    if (logo && remaining.some(item => typeof item.k === "number")) {
+      await loadLogoFont(logo);
+      log("Applying text logo only to matched listicle images" + (settings ? ", before compression..." : " (full-size lossless PNG)..."));
+    }
+    if (remaining.length) log(settings ? "Compressing " + remaining.length + " image(s) locally..." : "Compression OFF — unmarked images will not be recompressed.");
+    if (remaining.length) log("Cleaning embedded metadata from all upload images locally...");
+    let before = 0, after = 0, metadataRemoved = 0;
+    for (const item of remaining) {
+      const result = await compressForUpload(item.f, settings, typeof item.k === "number" ? logo : null);
+      let cleanup;
+      try { cleanup = await cleanImageMetadata(result.file); }
+      catch(e) { throw new Error("Cannot clean metadata: " + item.f.name + " — " + e.message); }
+      result.file = cleanup.file; metadataRemoved += cleanup.removed;
+      if (cleanup.changed) log("Metadata cleaned: " + item.f.name + " (" + cleanup.removed + " bytes removed)", "ok");
+      const outputName = articleUploadName(result.file.name,item.seo);
+      if (outputName !== result.file.name) {
+        result.file = new File([result.file],outputName,{type:result.file.type,lastModified:result.file.lastModified});
+      }
+      prepared.set(item.k,result.file); before += item.f.size; after += result.file.size;
+      if (result.unchanged) log("No pixel recompression: " + result.file.name + " (" + formatKB(result.file.size) + ")", "ok");
+      else log(result.file.name + ": " + formatKB(item.f.size) + " → " + formatKB(result.file.size) + " · " + result.width + "×" + result.height + (result.exceeded ? " (above target KB)" : ""), result.exceeded ? "no" : "ok");
+    }
+    if (remaining.length) log((settings ? "Compressed total: " : "Upload total: ") + formatKB(before) + " → " + formatKB(after), "ok");
+    if (remaining.length) log("Metadata cleanup complete: " + remaining.length + " image(s) checked; " + formatKB(metadataRemoved) + " removed.", "ok");
+    let batch=0;
+    for (const {k,f,label,seo} of items) {
+      if (job.media[k]) { log("Reusing " + f.name + " (ID " + job.media[k].id + ")", "ok"); continue; }
+      const compressed = prepared.get(k);
+      if (!compressed) throw new Error("Missing prepared image: " + f.name);
+      job.pending=k; save();
+      log("Uploading " + compressed.name + "...");
+      const fd=new FormData(); fd.append("file",compressed,compressed.name);
+      prepared.delete(k);
+       const pinIndex = pinKeys.indexOf(k);
+       const pinTitle = pinIndex >= 0 ? $(`hiddenPin${pinIndex}Title`).value.trim() : (["introImg", "extraImg"].includes(k) ? $(`${k}Title`).value.trim() : "");
+       fd.append("alt_text",seo ? seo.alt : pinTitle || label); fd.append("title",seo ? seo.mediaTitle : pinTitle || label);
+      const d=await wp(site,"/media",{method:"POST",body:fd});
+      if (!d.id || !d.source_url) throw new Error("Unexpected media response.");
+      job.media[k]={id:d.id,url:d.source_url}; job.pending=null; save();
+      log("Uploaded " + Object.keys(job.media).length + "/" + count + " — ID " + d.id,"ok");
+      batch++;
+      if (batch%10===0 && Object.keys(job.media).length<count) { log("Cooling down for 30 seconds..."); await wait(30000); }
+      else await wait(5000);
+    }
+    const media=job.media;
+    const body={title,content:gutenbergContent(buildContent(k=>media[k]||null)),status:"draft"};
+    if(slug) body.slug=slug;
+    if(media.featuredImg) body.featured_media=media.featuredImg.id;
+    else if(featured && media[firstKey]) body.featured_media=media[firstKey].id;
+    job.draftPending=true; save(); log("Saving draft...");
+    const post=await wp(site,"/posts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!post.id || post.status!=="draft") throw new Error("Unexpected draft response.");
+    job.done=post.id; job.draftPending=false; save();
+    log("Draft saved.","ok");
+    $("result").innerHTML=`<div class="box">Draft created. <a href="${esc(site.url+"/wp-admin/post.php?post="+post.id+"&action=edit")}" target="_blank" rel="noopener">Open in WordPress editor</a></div>`;
+  } catch(e) {
+    log("Stopped: "+e.message,"bad");
+    $("result").textContent=e.message+". Confirmed images are recorded locally. Check WordPress for the unconfirmed upload or draft, then click Resume upload. Keep the same article, files, compression and logo settings.";
+  } finally { busy=false; controls.forEach(([el,disabled])=>el.disabled=disabled); }
+}
+$("go").onclick=()=>runUpload(false);
+$("resume").onclick=()=>runUpload(true);
+
+renderSites(0);
+syncProcessingSwitches();
+refresh();
+</script>
+</body>
+</html>
