@@ -47,7 +47,6 @@ No build step or server-side installation is required for the standalone HTML ve
 - Use this tool only on a trusted, private device. Do not share your Application Password, browser storage, or screenshots containing credentials.
 - Use a dedicated WordPress account with only the permissions needed for media uploads and draft creation.
 - Use HTTPS for your WordPress site.
-- Do not share your Application Password, browser storage, or screenshots containing credentials.
 - Revoke an Application Password from your WordPress profile when it is no longer needed.
 - Image metadata cleanup and image compression options are performed in the browser before upload.
 
